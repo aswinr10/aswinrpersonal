@@ -22,6 +22,7 @@ input{width:100%;border:1px solid #dfe2e8;border-radius:9px;padding:11px;backgro
 .notice{padding:10px;border-radius:10px;background:#fff8e8;color:#785400;font-size:12px;margin-top:10px}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
 .positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:15px;text-align:center;color:var(--muted)}
+.doctor-result{background:#fff;border:1px solid #f2b8bb;border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px #17203308}.doctor-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.doctor-result-title{font-size:15px;font-weight:750;line-height:1.3}.available-tag{background:var(--red);color:#fff;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}.doctor-result .muted{font-size:11px;line-height:1.45;margin-top:3px}.doctor-result .actions{margin-top:8px}.doctor-result .actions button{padding:8px 10px;font-size:12px}
 @media(max-width:650px){.app{padding:12px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.header{align-items:flex-start}.metric strong{font-size:18px}}
 @media print{body{background:#fff}.no-print{display:none!important}.app{padding:0}.panel,.metric{box-shadow:none;border:0;padding:5px}.hidden{display:none!important}#printReport{display:block!important}}
 </style>
@@ -38,6 +39,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;bord
     <button class="tab" data-tab="expense">Expense</button>
     <button class="tab" data-tab="daily">Daily Work Plan</button>
     <button class="tab" data-tab="survey">Doctor / Clinic Survey</button>
+    <button class="tab" data-tab="doctorSearch">Search for Doctors</button>
     <button class="tab" data-tab="download">Download</button>
   </div>
 
@@ -178,23 +180,27 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;bord
       <div class="muted" id="surveyStatus"></div>
       <div class="notice">ഡോക്ടർ/ക്ലിനിക്കിന്റെ സ്ഥലത്ത് നിൽക്കുമ്പോൾ “Use my current phone location” അമർത്തുക. ഫോൺ location permission ചോദിക്കും; അനുവദിച്ചാൽ latitude/longitude സ്വയം സേവ് ചെയ്യാനുള്ള ഫീൽഡിൽ വരും. പിന്നീട് Google Maps-ൽ pin കാണാനും നിങ്ങളുടെ ഇപ്പോഴത്തെ സ്ഥാനത്തുനിന്ന് directions തുറക്കാനും കഴിയും. Location access പ്രവർത്തിക്കാൻ ഫോണിൽ Location ON ആക്കുകയും browser permission അനുവദിക്കുകയും വേണം.</div>
     </div>
-    <div class="panel">
-      <h2>Find Available Doctors by Area & Time</h2>
-      <div class="grid">
-        <div class="field"><label>Area / Location</label><input id="surveySearchArea" placeholder="Enter area name"></div>
-        <div class="field"><label>Check date</label><input id="surveyCheckDate" type="date"></div>
-        <div class="field"><label>Check consultation availability at</label><input id="surveyCheckTime" type="time" value="17:00"></div>
-      </div>
-      <div class="actions"><button class="primary" onclick="searchAvailableDoctors()">Show Available Doctors</button><button class="secondary" onclick="showAllSurveyEntries()">Show All Saved</button></div>
-      <div id="surveyResults"></div>
-    </div>
     <div class="panel"><h2>Saved Doctor / Clinic Directory</h2><div id="surveyDirectory"></div></div>
+  </section>
+
+  <section id="doctorSearch" class="hidden">
+    <div class="panel">
+      <h2>Search for Doctors</h2>
+      <p class="muted">സേവ് ചെയ്ത ഡോക്ടർ / ക്ലിനിക് വിവരങ്ങളിൽ നിന്ന് തിരഞ്ഞെടുത്ത തീയതിയിലും സമയത്തും ലഭ്യമായവ കാണിക്കുന്നു. തീയതിയും സമയവും ഇപ്പോഴത്തേതായി സ്വയം വരും; ആവശ്യമെങ്കിൽ മാറ്റാം.</p>
+      <div class="grid">
+        <div class="field"><label>Area / Doctor / Specialty / Clinic</label><input id="surveySearchArea" placeholder="Area, doctor name, specialty or clinic"></div>
+        <div class="field"><label>Search date</label><input id="surveyCheckDate" type="date"></div>
+        <div class="field"><label>Check availability at</label><input id="surveyCheckTime" type="time"></div>
+      </div>
+      <div class="actions"><button class="primary" onclick="searchAvailableDoctors()">Search Available Doctors</button><button class="secondary" onclick="setDoctorSearchNow(true)">Use Current Date & Time</button></div>
+      <div id="surveyResults"><div class="empty">Search saved doctors to see who is available.</div></div>
+    </div>
   </section>
   <section id="download" class="hidden">
     <div class="panel">
       <h2>Download Your Data</h2>
       <p class="muted">Download the selected month's report as PDF, or export all saved data as a backup file.</p>
-      <div class="actions"><button class="primary" onclick="downloadPDF()">Download Monthly PDF</button><button class="secondary" onclick="exportBackup()">Export Full Backup (JSON)</button></div>
+      <div class="actions"><button class="primary" onclick="downloadPDF()">Download Monthly PDF</button><button class="secondary" onclick="exportBackup()">Export Full Backup (JSON)</button><button class="secondary" onclick="downloadDoctorDirectory()">Download Doctor Directory (CSV)</button><button class="secondary" onclick="downloadAvailableDoctors()">Download Available Search Results (CSV)</button></div>
       <div class="notice">Keep a backup file safely. Browser data can be lost if site storage is cleared, browser data is removed, or the browser is uninstalled. Data does not automatically sync to another phone.</div>
     </div>
     <div id="printReport" class="panel hidden"></div>
@@ -202,7 +208,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;bord
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data=JSON.parse(localStorage.getItem('mbp_data')||'null')||{transactions:[],goals:[],budgets:[],dailyPlans:[]};
@@ -221,7 +227,7 @@ $('summary').innerHTML=`<div class="row"><span>Income</span><b class="positive">
 $('recent').innerHTML=listRows(rows.slice(-8).reverse());$('incomeList').innerHTML=listRows(rows.filter(t=>t.type==='income'));$('expenseList').innerHTML=listRows(rows.filter(t=>t.type==='expense'));
 let plans=data.dailyPlans.filter(p=>(p.date||'').startsWith($('month').value));$('dailySummary').innerHTML=plans.length?plans.map(p=>`<div class="row"><div><b>${esc(p.date)}</b><div class="muted">${esc(p.route||'')}</div><div class="muted">Plan ${Number(p.km||0).toFixed(1)} km · Actual ${p.actualKm==null?'—':Number(p.actualKm).toFixed(1)+' km'}</div></div><b>${money(p.total||p.actualTotal||0)}</b></div>`).join(''):'<div class="empty">No daily work records for this month.</div>';
 renderHistory()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='daily'){renderTodayVisits();if(routeMap)setTimeout(()=>routeMap.invalidateSize(),100)}if(b.dataset.tab==='survey'){renderSurveyDirectory();showAllSurveyEntries()}});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='daily'){renderTodayVisits();if(routeMap)setTimeout(()=>routeMap.invalidateSize(),100)}if(b.dataset.tab==='survey'){renderSurveyDirectory()}if(b.dataset.tab==='doctorSearch'){setDoctorSearchNow(false)}});
 $('month').onchange=render;
 function addStop(value=''){let n=$('stops').children.length+1,d=document.createElement('div');d.className='route-stop';d.innerHTML=`<span class="stop-no">${n}</span><input class="stop-input" placeholder="${n===1?'Headquarters / starting point':'Visit location '+n}" value="${esc(value)}"><button class="danger" type="button">×</button>`;d.querySelector('button').onclick=()=>{d.remove();renumber()};$('stops').appendChild(d)}
 function renumber(){[...$('stops').children].forEach((d,i)=>d.querySelector('span').textContent=i+1)}
@@ -322,48 +328,63 @@ function saveSurveyEntry(){
  facility:$('surveyFacility').value.trim(),address:$('surveyAddress').value.trim(),phone:$('surveyPhone').value.trim(),
  start:$('surveyStart').value,end:$('surveyEnd').value,breakStart:$('surveyBreakStart').value,breakEnd:$('surveyBreakEnd').value,
  otherHours:[$('surveySpecificStart').value,$('surveySpecificEnd').value].filter(Boolean).join(' – '),days:[...document.querySelectorAll('.survey-day:checked')].map(el=>el.value).join(', '),specificStart:$('surveySpecificStart').value,specificEnd:$('surveySpecificEnd').value,lat:$('surveyLat').value,lon:$('surveyLon').value,notes:$('surveyNotes').value.trim()};
- data.surveyEntries.push(x);persist();clearSurveyForm();renderSurveyDirectory();showAllSurveyEntries();
+ data.surveyEntries.push(x);persist();clearSurveyForm();renderSurveyDirectory();
  $('surveyStatus').textContent='Doctor / clinic details saved.';
 }
 function clearSurveyForm(){document.querySelectorAll('.survey-day').forEach(el=>el.checked=false);['surveyArea','surveyDoctor','surveySpecialty','surveyFacility','surveyAddress','surveyPhone','surveyStart','surveyEnd','surveyBreakStart','surveyBreakEnd','surveySpecificStart','surveySpecificEnd','surveyLat','surveyLon','surveyNotes'].forEach(id=>$(id).value='')}
 function timeToMin(t){if(!t||!/^\\d{2}:\\d{2}$/.test(t))return null;let [h,m]=t.split(':').map(Number);return h*60+m}
+function safeText(v){return String(v??'').trim().toLowerCase()}
+function dayMatches(savedDays,date){
+ if(!savedDays)return true;
+ const names=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+ const aliases={sunday:['sun','sunday'],monday:['mon','monday'],tuesday:['tue','tues','tuesday'],wednesday:['wed','wednesday'],thursday:['thu','thur','thurs','thursday'],friday:['fri','friday'],saturday:['sat','saturday']};
+ const wanted=names[new Date(date+'T12:00:00').getDay()],raw=safeText(savedDays);
+ const tokens=raw.split(/[,;|/]+/).map(v=>v.trim()).filter(Boolean);
+ if(tokens.some(token=>aliases[wanted].includes(token)))return true;
+ if(aliases[wanted].some(a=>new RegExp('(^|[^a-z])'+a+'([^a-z]|$)').test(raw)))return true;
+ const ranges=raw.match(/\b(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)\s*[-–]\s*(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/g)||[];
+ const order=['sun','mon','tue','wed','thu','fri','sat'];
+ const short={sunday:'sun',monday:'mon',tuesday:'tue',wednesday:'wed',thursday:'thu',friday:'fri',saturday:'sat'}[wanted];
+ for(const r of ranges){let [a,b]=r.split(/\s*[-–]\s*/);a=a.slice(0,3);b=b.slice(0,3);let i=order.indexOf(a),j=order.indexOf(b),k=order.indexOf(short);if(i>=0&&j>=0&&(i<=j?(k>=i&&k<=j):(k>=i||k<=j)))return true}
+ return false;
+}
+function inTimeRange(at,start,end){let st=timeToMin(start),en=timeToMin(end);if(at===null||st===null||en===null)return false;return st<=en?(at>=st&&at<=en):(at>=st||at<=en)}
 function isAvailableAt(x,t,date){
- if(x.days&&date){
-  let day=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
-  let dayText=x.days.toLowerCase();
-  let aliases={monday:['mon','monday'],tuesday:['tue','tues','tuesday'],wednesday:['wed','wednesday'],thursday:['thu','thur','thurs','thursday'],friday:['fri','friday'],saturday:['sat','saturday'],sunday:['sun','sunday']};
-  if(!aliases[day].some(a=>dayText.includes(a)))return false;
- }
- let at=timeToMin(t),st=timeToMin(x.start),en=timeToMin(x.end);
- if(at===null||st===null||en===null)return false;
- let inside=st<=en?(at>=st&&at<=en):(at>=st||at<=en);
- if(!inside)return false;
- let bs=timeToMin(x.breakStart),be=timeToMin(x.breakEnd);
- if(bs!==null&&be!==null){let onBreak=bs<=be?(at>=bs&&at<be):(at>=bs||at<be);if(onBreak)return false}
+ if(!date||!dayMatches(x.days,date))return false;
+ const at=timeToMin(t);if(at===null)return false;
+ // Specific visiting hours, when supplied as a complete range, narrow the regular consultation hours.
+ const hasSpecific=timeToMin(x.specificStart)!==null&&timeToMin(x.specificEnd)!==null;
+ const start=hasSpecific?x.specificStart:x.start,end=hasSpecific?x.specificEnd:x.end;
+ if(!inTimeRange(at,start,end))return false;
+ const bs=timeToMin(x.breakStart),be=timeToMin(x.breakEnd);
+ if(bs!==null&&be!==null){const onBreak=bs<=be?(at>=bs&&at<be):(at>=bs||at<be);if(onBreak)return false}
  return true;
 }
-function surveyCard(x,showAdd=true){
- let who=x.doctor||'Doctor name not entered',where=x.facility||'Clinic / hospital not entered';
- let timing=(x.start&&x.end)?`${x.start}–${x.end}`:'Consultation time not entered';
- let map=surveyMapUrl(x);
- return `<div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${esc(who)}</b> · ${esc(x.specialty||'Specialty not entered')}<div class="muted">${esc(where)} · ${esc(x.area)}</div><div class="muted">${esc(x.address||'Address not entered')}</div><div class="muted">Consultation: ${esc(timing)}${x.breakStart&&x.breakEnd?' · Break '+esc(x.breakStart)+'–'+esc(x.breakEnd):''}</div>${x.days?`<div class="muted">Consultation days: ${esc(x.days)}</div>`:''}${(x.specificStart||x.specificEnd)?`<div class="muted">Specific visiting time: ${esc(x.specificStart||'—')}–${esc(x.specificEnd||'—')}</div>`:x.otherHours?`<div class="muted">Other hours: ${esc(x.otherHours)}</div>`:''}${x.phone?`<div class="muted">Booking: <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>`:''}${x.notes?`<div class="muted">${esc(x.notes)}</div>`:''}<div class="actions"><a target="_blank" rel="noopener" href="${map}">Open Google Maps pin</a>${x.lat&&x.lon?`<button class="secondary" onclick="navigateToSurveyLocation('${x.id}')">Directions from my location</button>`:''}${showAdd?`<button class="primary" onclick="addSurveyToToday('${x.id}')">Add to today's plan</button>`:''}</div></div><button class="danger" onclick="deleteSurveyEntry('${x.id}')">Delete</button></div>`;
+function doctorResultCard(x){
+ const timing=(x.start&&x.end)?x.start+'–'+x.end:'Hours not entered';
+ const specific=(x.specificStart||x.specificEnd)?` · Specific ${x.specificStart||'—'}–${x.specificEnd||'—'}`:'';
+ const map=surveyMapUrl(x);
+ return `<div class="doctor-result"><div class="doctor-result-head"><div style="min-width:0;flex:1"><div class="doctor-result-title">${esc(x.doctor||'Doctor name not entered')}</div><div class="muted">${esc(x.specialty||'Specialty not entered')} · ${esc(x.facility||'Clinic / hospital not entered')}</div></div><span class="available-tag">AVAILABLE</span></div><div class="muted">${esc(x.area||'')} ${x.address?'· '+esc(x.address):''}</div><div class="muted">Working: ${esc(timing)}${specific}${x.breakStart&&x.breakEnd?' · Break '+esc(x.breakStart)+'–'+esc(x.breakEnd):''}</div><div class="muted">Days: ${esc(x.days||'Not specified')}${x.phone?' · Phone: '+esc(x.phone):''}</div><div class="actions"><a target="_blank" rel="noopener" href="${map}">Map</a>${x.lat&&x.lon?`<button class="secondary" onclick="navigateToSurveyLocation('${x.id}')">Directions</button>`:''}<button class="primary" onclick="addSurveyToToday('${x.id}')">Add to today's plan</button></div></div>`;
 }
-function renderSurveyDirectory(){
- $('surveyDirectory').innerHTML=data.surveyEntries.length?data.surveyEntries.slice().sort((a,b)=>a.area.localeCompare(b.area)).map(x=>surveyCard(x,false)).join(''):'<div class="empty">No saved doctors or clinics yet.</div>';
-}
+let lastAvailableDoctorResults=[];
+function setDoctorSearchNow(runSearch=false){if(!$('surveyCheckDate'))return;let d=new Date();$('surveyCheckDate').value=today();$('surveyCheckTime').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(runSearch)searchAvailableDoctors()}
 function searchAvailableDoctors(){
- let area=$('surveySearchArea').value.trim().toLowerCase(),t=$('surveyCheckTime').value;
- if(!area){alert('Enter the area to search.');return}
- let matches=data.surveyEntries.filter(x=>x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
- let available=matches.filter(x=>isAvailableAt(x,t,$('surveyCheckDate').value));
- $('surveyResults').innerHTML=`<p><b>${available.length}</b> available at ${esc(t)} · ${matches.length} matching records in ${esc($('surveySearchArea').value)}</p>`+
- (available.length?`<div class="actions"><button class="primary" onclick="addAvailableToToday()">Add all available to today's plan</button></div>`+available.map(x=>surveyCard(x,true)).join(''):'<div class="empty">No doctors with entered consultation hours are available at this time. Check other saved records or adjust the time.</div>');
+ const q=safeText($('surveySearchArea').value),date=$('surveyCheckDate').value||today(),t=$('surveyCheckTime').value;
+ if(!date||!t){alert('Select a date and time to check availability.');return}
+ const matches=data.surveyEntries.filter(x=>{if(!q)return true;const hay=[x.area,x.address,x.facility,x.doctor,x.specialty].map(safeText).join(' ');return hay.includes(q)});
+ const available=matches.filter(x=>isAvailableAt(x,t,date));lastAvailableDoctorResults=available.slice();
+ $('surveyResults').innerHTML=`<p><b>${available.length}</b> available · ${matches.length} matching saved records · ${esc(date)} at ${esc(t)}</p>`+
+ (available.length?`<div class="actions"><button class="primary" onclick="addAvailableToToday()">Add all available to today's plan</button></div>`+available.map(doctorResultCard).join(''):'<div class="empty">ഈ തീയതിയിലും സമയത്തും ലഭ്യമായ ഡോക്ടർമാരെ കണ്ടെത്തിയില്ല. ഏരിയ / സമയം മാറ്റി വീണ്ടും Search ചെയ്യുക. Working hours, days എന്നിവ സേവ് ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.</div>');
 }
-
+function showAllSurveyEntries(){/* Search results are intentionally kept in the separate Search for Doctors section. */}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadCsv(filename,rows){const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function doctorCsvRows(list){return [['Doctor','Specialty','Hospital / Clinic','Area','Address','Phone','Consultation Days','From','Until','Break From','Break Until','Specific From','Specific Until','Latitude','Longitude','Google Maps','Notes'],...list.map(x=>[x.doctor,x.specialty,x.facility,x.area,x.address,x.phone,x.days,x.start,x.end,x.breakStart,x.breakEnd,x.specificStart,x.specificEnd,x.lat,x.lon,surveyMapUrl(x),x.notes])]}
+function downloadDoctorDirectory(){if(!data.surveyEntries.length){alert('No saved doctor / clinic records to download.');return}downloadCsv('doctor-clinic-directory-'+today()+'.csv',doctorCsvRows(data.surveyEntries))}
+function downloadAvailableDoctors(){if(!lastAvailableDoctorResults.length){alert('ആദ്യം Search for Doctors സെക്ഷനിൽ Search ചെയ്ത് Available Results കണ്ടെത്തുക.');return}downloadCsv('available-doctors-'+($('surveyCheckDate').value||today())+'-'+($('surveyCheckTime').value||'time').replace(':','-')+'.csv',doctorCsvRows(lastAvailableDoctorResults))}
 function addAvailableToToday(){
- let area=$('surveySearchArea').value.trim().toLowerCase(),t=$('surveyCheckTime').value,date=$('surveyCheckDate').value||today();
- if(!area){alert('Enter the area and search available doctors first.');return}
- let matches=data.surveyEntries.filter(x=>x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
+ let area=safeText($('surveySearchArea').value),t=$('surveyCheckTime').value,date=$('surveyCheckDate').value||today();
+ let matches=data.surveyEntries.filter(x=>!area||[x.area,x.address,x.facility,x.doctor,x.specialty].map(safeText).join(' ').includes(area));
  let available=matches.filter(x=>isAvailableAt(x,t,date));
  if(!available.length){alert('No available doctors to add.');return}
  $('visitPlanDate').value=date;$('workDate').value=date;
@@ -379,12 +400,7 @@ function addAvailableToToday(){
  document.querySelector('[data-tab="daily"]').click();
  $('whatsappStatus').textContent=`${added} available doctor/clinic visit(s) added to the daily plan.`;
 }
-function showAllSurveyEntries(){
- if(!$('surveyResults'))return;
- let area=($('surveySearchArea')?.value||'').trim().toLowerCase(),matches=data.surveyEntries.filter(x=>!area||x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
- $('surveyResults').innerHTML=matches.length?`<p>${matches.length} saved record(s)</p>`+matches.map(x=>surveyCard(x,true)).join(''):'<div class="empty">No saved doctors / clinics matching this area.</div>';
-}
-function deleteSurveyEntry(id){if(!confirm('Delete this doctor / clinic record?'))return;data.surveyEntries=data.surveyEntries.filter(x=>String(x.id)!==String(id));persist();renderSurveyDirectory();showAllSurveyEntries()}
+function deleteSurveyEntry(id){if(!confirm('Delete this doctor / clinic record?'))return;data.surveyEntries=data.surveyEntries.filter(x=>String(x.id)!==String(id));persist();renderSurveyDirectory();if($('doctorSearch')&&!$('doctorSearch').classList.contains('hidden'))searchAvailableDoctors()}
 function getTodayVisitPlan(date){let p=data.dailyVisitPlans.find(x=>x.date===date);if(!p){p={date,visits:[]};data.dailyVisitPlans.push(p)}return p}
 function addSurveyToToday(id){
  let x=data.surveyEntries.find(a=>String(a.id)===String(id));if(!x)return;
@@ -416,10 +432,10 @@ function copyWhatsAppPlan(){
  else fallbackCopy(text);
 }
 function fallbackCopy(text){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('whatsappStatus').textContent='Copied. Open WhatsApp and paste the daily plan.'}catch(e){$('whatsappStatus').textContent='Copy failed. Please select and copy the generated text.'}t.remove()}
-$('visitPlanDate').value=today();$('visitPlanDate').addEventListener('change',()=>{$('workDate').value=$('visitPlanDate').value;renderTodayVisits()});$('workDate').addEventListener('change',()=>{$('visitPlanDate').value=$('workDate').value;renderTodayVisits()});$('surveyCheckDate').value=today();
+$('visitPlanDate').value=today();$('visitPlanDate').addEventListener('change',()=>{$('workDate').value=$('visitPlanDate').value;renderTodayVisits()});$('workDate').addEventListener('change',()=>{$('visitPlanDate').value=$('workDate').value;renderTodayVisits()});setDoctorSearchNow(false);
 
 // Start route inputs and retain existing records stored under mbp_data.
-addStop('');addStop('');$('surveyCheckDate').value=today();render();updateCosts();renderSurveyDirectory();renderTodayVisits();
+addStop('');addStop('');setDoctorSearchNow(false);render();updateCosts();renderSurveyDirectory();renderTodayVisits();
 </script>
 </body>
 </html>
