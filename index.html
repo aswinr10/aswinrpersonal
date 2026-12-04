@@ -1,2639 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Aswin R | Digital Marketer</title>
-
-    <meta name="description"
-        content="Aswin R - Digital Marketer specializing in SEO, Social Media Marketing, Content Strategy, Performance Marketing and Digital Growth.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <style>
-
-        /* =========================================================
-           ROOT
-        ========================================================== */
-
-        :root {
-            --bg: #f7f8f5;
-            --white: #ffffff;
-            --dark: #111827;
-            --dark-2: #1f2937;
-            --muted: #6b7280;
-            --light-text: #9ca3af;
-
-            --green: #7cc043;
-            --green-dark: #5f9f2e;
-            --green-light: #eaf6dc;
-
-            --border: #e5e7eb;
-
-            --shadow-sm: 0 10px 30px rgba(17, 24, 39, 0.06);
-            --shadow-lg: 0 25px 70px rgba(17, 24, 39, 0.10);
-
-            --radius: 22px;
-            --container: 1180px;
-        }
-
-
-        /* =========================================================
-           RESET
-        ========================================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            text-decoration: none;
-            border: none;
-            outline: none;
-            scroll-behavior: smooth;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "DM Sans", sans-serif;
-            background: var(--bg);
-            color: var(--dark);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        button,
-        a {
-            font-family: inherit;
-        }
-
-        ::selection {
-            background: var(--green);
-            color: #fff;
-        }
-
-
-        /* =========================================================
-           GLOBAL
-        ========================================================== */
-
-        .container {
-            width: min(var(--container), 90%);
-            margin: auto;
-        }
-
-        section {
-            padding: 110px 0;
-        }
-
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            color: var(--green-dark);
-            background: var(--green-light);
-
-            padding: 8px 15px;
-            border-radius: 50px;
-
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-
-            margin-bottom: 18px;
-        }
-
-        .section-label::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-        }
-
-        .section-title {
-            font-family: "Manrope", sans-serif;
-            font-size: clamp(35px, 5vw, 55px);
-            line-height: 1.08;
-            letter-spacing: -2px;
-            margin-bottom: 18px;
-        }
-
-        .section-title span {
-            color: var(--green-dark);
-        }
-
-        .section-description {
-            max-width: 650px;
-            color: var(--muted);
-            font-size: 17px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            padding: 14px 23px;
-            border-radius: 12px;
-
-            font-size: 15px;
-            font-weight: 700;
-
-            transition: 0.3s ease;
-        }
-
-        .btn-primary {
-            color: #fff;
-            background: var(--dark);
-            box-shadow: 0 10px 25px rgba(17, 24, 39, 0.15);
-        }
-
-        .btn-primary:hover {
-            background: var(--green-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(124, 192, 67, 0.25);
-        }
-
-        .btn-outline {
-            color: var(--dark);
-            border: 1px solid var(--border);
-            background: #fff;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--green);
-            color: var(--green-dark);
-            transform: translateY(-3px);
-        }
-
-
-        /* =========================================================
-           HEADER
-        ========================================================== */
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-
-            width: 100%;
-            height: 78px;
-
-            background: rgba(247, 248, 245, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-
-            border-bottom: 1px solid rgba(229, 231, 235, 0.7);
-
-            z-index: 999;
-        }
-
-        .nav {
-            height: 100%;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: "Manrope", sans-serif;
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--dark);
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--green-dark);
-        }
-
-        .navbar {
-            display: flex;
-            align-items: center;
-            gap: 34px;
-        }
-
-        .navbar a {
-            color: var(--muted);
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .navbar a:hover {
-            color: var(--dark);
-        }
-
-        .nav-cta {
-            padding: 10px 18px !important;
-            color: #fff !important;
-            background: var(--dark);
-            border-radius: 10px;
-        }
-
-        .nav-cta:hover {
-            background: var(--green-dark) !important;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 27px;
-            cursor: pointer;
-            color: var(--dark);
-        }
-
-
-        /* =========================================================
-           HERO
-        ========================================================== */
-
-        .hero {
-            min-height: 100vh;
-            padding-top: 150px;
-
-            display: flex;
-            align-items: center;
-
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-
-            position: absolute;
-            width: 500px;
-            height: 500px;
-
-            background: rgba(124, 192, 67, 0.12);
-
-            filter: blur(90px);
-            border-radius: 50%;
-
-            right: -150px;
-            top: 80px;
-
-            pointer-events: none;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            align-items: center;
-            gap: 70px;
-        }
-
-        .availability {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-
-            padding: 8px 14px;
-
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 50px;
-
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--muted);
-
-            box-shadow: var(--shadow-sm);
-
-            margin-bottom: 25px;
-        }
-
-        .availability span {
-            width: 8px;
-            height: 8px;
-            background: #4ade80;
-            border-radius: 50%;
-            box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.13);
-        }
-
-        .hero h1 {
-            font-family: "Manrope", sans-serif;
-            font-size: clamp(50px, 7vw, 82px);
-            line-height: 0.98;
-            letter-spacing: -4px;
-            max-width: 750px;
-        }
-
-        .hero h1 span {
-            color: var(--green-dark);
-        }
-
-        .hero-text {
-            color: var(--muted);
-            font-size: 18px;
-            max-width: 610px;
-            margin: 28px 0 34px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 13px;
-            flex-wrap: wrap;
-        }
-
-        .hero-trust {
-            margin-top: 45px;
-
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .trust-avatars {
-            display: flex;
-        }
-
-        .trust-avatar {
-            width: 34px;
-            height: 34px;
-
-            border-radius: 50%;
-
-            background: var(--green-light);
-            border: 3px solid var(--bg);
-
-            margin-left: -8px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--green-dark);
-        }
-
-        .trust-avatar:first-child {
-            margin-left: 0;
-        }
-
-        .hero-trust p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-
-        /* =========================================================
-           HERO IMAGE / PROFILE
-        ========================================================== */
-
-        .hero-visual {
-            position: relative;
-            min-height: 580px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .profile-frame {
-            position: relative;
-
-            width: min(420px, 90%);
-            height: 520px;
-
-            border-radius: 200px 200px 35px 35px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #dff4c7,
-                    #ffffff
-                );
-
-            padding: 12px;
-
-            box-shadow: var(--shadow-lg);
-
-            overflow: hidden;
-        }
-
-        .profile-image {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
-
-            border-radius: 190px 190px 25px 25px;
-
-            background: #e5e7eb;
-        }
-
-        .floating-card {
-            position: absolute;
-
-            background: #fff;
-
-            border: 1px solid var(--border);
-            border-radius: 17px;
-
-            padding: 16px 19px;
-
-            box-shadow: var(--shadow-lg);
-
-            z-index: 5;
-        }
-
-        .floating-card small {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            margin-bottom: 4px;
-        }
-
-        .floating-card strong {
-            font-family: "Manrope", sans-serif;
-            font-size: 19px;
-        }
-
-        .floating-card.one {
-            left: 0;
-            top: 100px;
-        }
-
-        .floating-card.two {
-            right: -10px;
-            bottom: 95px;
-        }
-
-        .growth-icon {
-            width: 35px;
-            height: 35px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: var(--green-light);
-            border-radius: 10px;
-
-            color: var(--green-dark);
-
-            margin-bottom: 8px;
-
-            font-size: 18px;
-        }
-
-
-        /* =========================================================
-           STATS
-        ========================================================== */
-
-        .stats {
-            padding: 0 0 100px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .stat {
-            padding: 35px 25px;
-            border-right: 1px solid var(--border);
-        }
-
-        .stat:last-child {
-            border-right: none;
-        }
-
-        .stat strong {
-            display: block;
-
-            font-family: "Manrope", sans-serif;
-            font-size: 34px;
-
-            letter-spacing: -1px;
-        }
-
-        .stat span {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-
-        /* =========================================================
-           SERVICES
-        ========================================================== */
-
-        .services {
-            background: #fff;
-        }
-
-        .services-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 30px;
-            margin-bottom: 55px;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .service-card {
-            position: relative;
-
-            padding: 35px;
-
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-
-            background: #fff;
-
-            transition: 0.35s ease;
-            overflow: hidden;
-        }
-
-        .service-card::after {
-            content: "";
-
-            position: absolute;
-
-            width: 100px;
-            height: 100px;
-
-            border-radius: 50%;
-
-            background: var(--green-light);
-
-            right: -50px;
-            bottom: -50px;
-
-            transition: 0.35s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(124, 192, 67, 0.5);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .service-card:hover::after {
-            transform: scale(2);
-        }
-
-        .service-number {
-            color: var(--light-text);
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 28px;
-        }
-
-        .service-icon {
-            width: 55px;
-            height: 55px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 15px;
-
-            background: var(--green-light);
-            color: var(--green-dark);
-
-            font-size: 24px;
-
-            margin-bottom: 23px;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        .service-card h3 {
-            font-family: "Manrope", sans-serif;
-            font-size: 21px;
-            margin-bottom: 12px;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        .service-card p {
-            color: var(--muted);
-            font-size: 14px;
-
-            position: relative;
-            z-index: 2;
-        }
-
-
-        /* =========================================================
-           ABOUT
-        ========================================================== */
-
-        .about {
-            background: var(--dark);
-            color: #fff;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image-box {
-            height: 500px;
-
-            border-radius: 30px;
-
-            overflow: hidden;
-
-            background: #273142;
-
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .about-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .about-image-note {
-            position: absolute;
-
-            right: -25px;
-            bottom: 35px;
-
-            padding: 20px;
-
-            width: 190px;
-
-            background: var(--green);
-            color: #fff;
-
-            border-radius: 18px;
-
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-        }
-
-        .about-image-note strong {
-            display: block;
-            font-family: "Manrope", sans-serif;
-            font-size: 25px;
-        }
-
-        .about-image-note span {
-            font-size: 12px;
-            opacity: 0.9;
-        }
-
-        .about .section-label {
-            background: rgba(124,192,67,0.12);
-            color: #a7dc7c;
-        }
-
-        .about .section-title {
-            max-width: 650px;
-        }
-
-        .about .section-title span {
-            color: var(--green);
-        }
-
-        .about-text {
-            color: #aeb6c2;
-            font-size: 16px;
-            margin: 25px 0;
-            max-width: 650px;
-        }
-
-        .about-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-
-            margin: 30px 0;
-        }
-
-        .about-list div {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            color: #dce1e8;
-            font-size: 14px;
-        }
-
-        .about-list div::before {
-            content: "✓";
-
-            width: 22px;
-            height: 22px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: rgba(124,192,67,0.15);
-            color: var(--green);
-
-            border-radius: 50%;
-
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-
-        /* =========================================================
-           SKILLS
-        ========================================================== */
-
-        .skills {
-            background: var(--bg);
-        }
-
-        .skills-layout {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 70px;
-            align-items: start;
-        }
-
-        .skills-intro {
-            position: sticky;
-            top: 120px;
-        }
-
-        .skills-intro p {
-            color: var(--muted);
-            margin: 20px 0 25px;
-        }
-
-        .skill-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .skill {
-            background: #fff;
-
-            border: 1px solid var(--border);
-            border-radius: 15px;
-
-            padding: 19px;
-
-            transition: 0.3s;
-        }
-
-        .skill:hover {
-            border-color: var(--green);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .skill-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            margin-bottom: 13px;
-        }
-
-        .skill-name {
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .skill-percent {
-            color: var(--green-dark);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .progress {
-            width: 100%;
-            height: 6px;
-
-            background: #eef0ec;
-            border-radius: 10px;
-
-            overflow: hidden;
-        }
-
-        .progress span {
-            display: block;
-            height: 100%;
-
-            background: var(--green);
-
-            border-radius: 10px;
-        }
-
-
-        /* =========================================================
-           PROCESS
-        ========================================================== */
-
-        .process {
-            background: #fff;
-        }
-
-        .process-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .process-header .section-description {
-            margin: auto;
-        }
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .process-card {
-            padding: 30px;
-
-            background: var(--bg);
-            border-radius: 20px;
-
-            border: 1px solid var(--border);
-        }
-
-        .process-number {
-            width: 42px;
-            height: 42px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 50%;
-
-            background: var(--dark);
-            color: #fff;
-
-            font-weight: 700;
-            font-size: 13px;
-
-            margin-bottom: 25px;
-        }
-
-        .process-card h3 {
-            font-family: "Manrope", sans-serif;
-            margin-bottom: 10px;
-        }
-
-        .process-card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-
-        /* =========================================================
-           WORKS / CASE STUDIES
-        ========================================================== */
-
-        .works {
-            background: var(--dark);
-            color: #fff;
-        }
-
-        .works-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 30px;
-            margin-bottom: 55px;
-        }
-
-        .works .section-label {
-            background: rgba(124,192,67,0.12);
-            color: #a7dc7c;
-        }
-
-        .works .section-title span {
-            color: var(--green);
-        }
-
-        .works .section-description {
-            color: #9ca6b5;
-        }
-
-        .works-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 20px;
-        }
-
-        .work-card {
-            position: relative;
-
-            min-height: 440px;
-
-            border-radius: 25px;
-
-            overflow: hidden;
-
-            background: #202938;
-
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .work-image {
-            width: 100%;
-            height: 100%;
-            min-height: 440px;
-
-            object-fit: cover;
-
-            opacity: 0.72;
-
-            transition: 0.5s;
-        }
-
-        .work-card:hover .work-image {
-            transform: scale(1.05);
-            opacity: 0.55;
-        }
-
-        .work-overlay {
-            position: absolute;
-
-            inset: 0;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-
-            padding: 35px;
-
-            background:
-                linear-gradient(
-                    to top,
-                    rgba(17,24,39,0.98),
-                    rgba(17,24,39,0.15)
-                );
-        }
-
-        .work-tag {
-            display: inline-flex;
-            width: fit-content;
-
-            padding: 7px 12px;
-
-            border-radius: 50px;
-
-            background: rgba(124,192,67,0.15);
-            color: #b9e895;
-
-            font-size: 11px;
-            font-weight: 700;
-
-            margin-bottom: 14px;
-        }
-
-        .work-overlay h3 {
-            font-family: "Manrope", sans-serif;
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .work-overlay p {
-            color: #b5bdc9;
-            font-size: 14px;
-            max-width: 600px;
-        }
-
-        .work-link {
-            margin-top: 20px;
-
-            color: var(--green);
-
-            font-size: 14px;
-            font-weight: 700;
-
-            width: fit-content;
-        }
-
-        .work-link:hover {
-            color: #fff;
-        }
-
-
-        /* =========================================================
-           CTA
-        ========================================================== */
-
-        .cta {
-            padding: 110px 0;
-            background: var(--green);
-        }
-
-        .cta-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 40px;
-        }
-
-        .cta h2 {
-            font-family: "Manrope", sans-serif;
-            font-size: clamp(35px, 5vw, 55px);
-            line-height: 1.05;
-
-            color: #fff;
-            letter-spacing: -2px;
-
-            max-width: 650px;
-        }
-
-        .cta p {
-            color: rgba(255,255,255,0.85);
-            margin-top: 15px;
-            max-width: 550px;
-        }
-
-        .cta .btn {
-            background: var(--dark);
-            color: #fff;
-            white-space: nowrap;
-        }
-
-        .cta .btn:hover {
-            background: #fff;
-            color: var(--dark);
-        }
-
-
-        /* =========================================================
-           CONTACT
-        ========================================================== */
-
-        .contact {
-            background: var(--bg);
-        }
-
-        .contact-header {
-            text-align: center;
-            margin-bottom: 55px;
-        }
-
-        .contact-header .section-description {
-            margin: auto;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
-
-        .contact-card {
-            background: #fff;
-
-            border: 1px solid var(--border);
-            border-radius: 18px;
-
-            padding: 28px 20px;
-
-            text-align: center;
-
-            transition: 0.3s;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--green);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            margin: auto auto 15px;
-
-            background: var(--green-light);
-            color: var(--green-dark);
-
-            border-radius: 14px;
-
-            font-size: 20px;
-        }
-
-        .contact-card h3 {
-            font-family: "Manrope", sans-serif;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .contact-card p {
-            color: var(--muted);
-            font-size: 12px;
-            word-break: break-word;
-        }
-
-
-        /* =========================================================
-           FOOTER
-        ========================================================== */
-
-        footer {
-            background: var(--dark);
-            color: #fff;
-            padding: 35px 0;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .footer-logo {
-            font-family: "Manrope", sans-serif;
-            font-weight: 800;
-            font-size: 20px;
-        }
-
-        .footer-logo span {
-            color: var(--green);
-        }
-
-        footer p {
-            color: #8f98a6;
-            font-size: 12px;
-        }
-
-
-        /* =========================================================
-           SCROLL ANIMATION
-        ========================================================== */
-
-        .fade-up {
-            animation: fadeUp 0.8s ease both;
-        }
-
-        @keyframes fadeUp {
-
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-
-        /* =========================================================
-           RESPONSIVE - TABLET
-        ========================================================== */
-
-        @media (max-width: 1000px) {
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-trust {
-                justify-content: center;
-            }
-
-            .hero-visual {
-                min-height: 500px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stat:nth-child(2) {
-                border-right: none;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image-box {
-                max-width: 500px;
-                margin: auto;
-            }
-
-            .about-image-note {
-                right: 20px;
-            }
-
-            .skills-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-intro {
-                position: static;
-            }
-
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .works-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .cta-box {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-        }
-
-
-        /* =========================================================
-           RESPONSIVE - MOBILE
-        ========================================================== */
-
-        @media (max-width: 700px) {
-
-            section {
-                padding: 80px 0;
-            }
-
-            header {
-                height: 70px;
-            }
-
-            .navbar {
-                position: absolute;
-
-                top: 70px;
-                left: 5%;
-                right: 5%;
-
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-
-                padding: 15px;
-
-                background: #fff;
-
-                border: 1px solid var(--border);
-                border-radius: 18px;
-
-                box-shadow: var(--shadow-lg);
-            }
-
-            .navbar.active {
-                display: flex;
-            }
-
-            .navbar a {
-                padding: 12px 10px;
-            }
-
-            .nav-cta {
-                text-align: center;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .hero {
-                padding-top: 120px;
-            }
-
-            .hero h1 {
-                letter-spacing: -2.5px;
-            }
-
-            .hero-text {
-                font-size: 16px;
-            }
-
-            .hero-visual {
-                min-height: 430px;
-            }
-
-            .profile-frame {
-                height: 410px;
-                width: 300px;
-            }
-
-            .floating-card.one {
-                left: -5px;
-                top: 60px;
-            }
-
-            .floating-card.two {
-                right: -5px;
-                bottom: 55px;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stat {
-                padding: 25px 15px;
-            }
-
-            .stat strong {
-                font-size: 27px;
-            }
-
-            .services-header,
-            .works-header {
-                display: block;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .service-card {
-                padding: 28px;
-            }
-
-            .about-list {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image-box {
-                height: 420px;
-            }
-
-            .skill-list {
-                grid-template-columns: 1fr;
-            }
-
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .work-card {
-                min-height: 350px;
-            }
-
-            .work-image {
-                min-height: 350px;
-            }
-
-            .work-overlay {
-                padding: 25px;
-            }
-
-            .work-overlay h3 {
-                font-size: 25px;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-        }
-
-
-        /* =========================================================
-           VERY SMALL SCREENS
-        ========================================================== */
-
-        @media (max-width: 420px) {
-
-            .container {
-                width: 92%;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-            }
-
-            .hero-visual {
-                min-height: 390px;
-            }
-
-            .profile-frame {
-                width: 270px;
-                height: 370px;
-            }
-
-            .floating-card {
-                padding: 12px 14px;
-            }
-
-            .floating-card.one {
-                left: -5px;
-            }
-
-            .floating-card.two {
-                right: -5px;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple MR Budget</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--red:#d71920;--ink:#20232b;--muted:#737985;--line:#eceef2;--bg:#f7f8fa;--green:#16864b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+button,input{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:18px}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:25px;margin:0;color:var(--red)}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#fff;color:#444;border:1px solid var(--line)}.tab.active,.primary{background:var(--red);color:white}
+.panel,.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #17203308}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:21px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}
+input{width:100%;border:1px solid #dfe2e8;border-radius:9px;padding:11px;background:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.secondary{background:#fff0f1;color:var(--red)}.danger{background:#fff0f0;color:#b4232b}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.route-stop{display:flex;gap:8px;margin:8px 0;align-items:center}.route-stop input{flex:1;min-width:0}.stop-no{background:#fff0f1;color:var(--red);border-radius:20px;padding:6px 10px}
+#routeMap{height:270px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.notice{padding:10px;border-radius:10px;background:#fff8e8;color:#785400;font-size:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:15px;text-align:center;color:var(--muted)}
+@media(max-width:650px){.app{padding:12px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.header{align-items:flex-start}.metric strong{font-size:18px}}
+@media print{body{background:#fff}.no-print{display:none!important}.app{padding:0}.panel,.metric{box-shadow:none;border:0;padding:5px}.hidden{display:none!important}#printReport{display:block!important}}
+</style>
 </head>
-
-
 <body>
+<div class="app">
+  <div class="header">
+    <div><h1>My MR Budget</h1><div class="muted">Income · Expenses · Daily Work Plan</div></div>
+    <div class="field" style="min-width:155px;margin:0"><label>Report month</label><input id="month" type="month"></div>
+  </div>
+  <div class="tabs no-print">
+    <button class="tab active" data-tab="home">Overview</button>
+    <button class="tab" data-tab="income">Income</button>
+    <button class="tab" data-tab="expense">Expense</button>
+    <button class="tab" data-tab="daily">Daily Work Plan</button>
+    <button class="tab" data-tab="survey">Doctor / Clinic Survey</button>
+    <button class="tab" data-tab="download">Download</button>
+  </div>
+
+  <section id="home">
+    <div class="metrics">
+      <div class="metric"><small>Monthly Income</small><strong id="sumIncome">₹0</strong></div>
+      <div class="metric"><small>Monthly Expenses</small><strong id="sumExpense">₹0</strong></div>
+      <div class="metric"><small>Balance</small><strong id="sumBalance">₹0</strong></div>
+    </div>
+    <div class="panel"><h2>Monthly Summary</h2><div id="summary"></div></div>
+    <div class="panel"><h2>Recent Income & Expenses</h2><div id="recent"></div></div>
+    <div class="panel"><h2>Daily Work Summary</h2><div id="dailySummary"></div></div>
+  </section>
+
+  <section id="income" class="hidden">
+    <div class="panel">
+      <h2>Add Income</h2>
+      <div class="grid">
+        <div class="field"><label>Date</label><input type="date" id="incomeDate"></div>
+        <div class="field"><label>Income type</label><input id="incomeCategory" placeholder="Salary, Incentive, TA/DA"></div>
+        <div class="field"><label>Amount (₹)</label><input type="number" min="0" step="0.01" id="incomeAmount"></div>
+        <div class="field"><label>Description (optional)</label><input id="incomeDesc" placeholder="Optional details"></div>
+      </div>
+      <div class="actions"><button class="primary" onclick="addIncome()">Save Income</button></div>
+    </div>
+    <div class="panel"><h2>Income Entries</h2><div id="incomeList"></div></div>
+  </section>
+
+  <section id="expense" class="hidden">
+    <div class="panel">
+      <h2>Add Expense</h2>
+      <div class="grid">
+        <div class="field"><label>Date</label><input type="date" id="expenseDate"></div>
+        <div class="field"><label>Category</label><input id="expenseCategory" placeholder="Petrol, Food, Rent..."></div>
+        <div class="field"><label>Amount (₹)</label><input type="number" min="0" step="0.01" id="expenseAmount"></div>
+        <div class="field"><label>Description (optional)</label><input id="expenseDesc" placeholder="Optional details"></div>
+      </div>
+      <div class="actions"><button class="primary" onclick="addExpense()">Save Expense</button></div>
+    </div>
+    <div class="panel"><h2>Expense Entries</h2><div id="expenseList"></div></div>
+  </section>
+
+  <section id="daily" class="hidden">
+    <div class="panel">
+      <h2>Plan Today's Work</h2>
+      <div class="grid">
+        <div class="field"><label>Work date</label><input type="date" id="workDate"></div>
+        <div class="field"><label>Company petrol allowance (₹ per planned km)</label><input type="number" min="0" step="0.01" id="perKmAllowance" placeholder="e.g. 3.50"></div>
+        <div class="field"><label>Daily DA allowance (₹)</label><input type="number" min="0" step="0.01" id="daAmount" placeholder="e.g. 250"></div>
+        <div class="field"><label>Vehicle mileage (km/litre)</label><input type="number" min="0" step="0.1" id="mileage" placeholder="e.g. 40"></div>
+        <div class="field"><label>Actual petrol price (₹/litre)</label><input type="number" min="0" step="0.01" id="fuelPrice" placeholder="e.g. 105"></div>
+      </div>
+      <div class="panel" style="background:#fffafa;border-style:dashed">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2 style="margin:0">Route stops</h2><button class="secondary" onclick="addStop()">+ Add stop</button></div>
+        <p class="muted">Enter places in order. The map calculates estimated road distance. No live GPS tracking.</p>
+        <div id="stops"></div>
+        <div class="actions"><button class="primary" onclick="calculateRoute()">Calculate planned route</button><button class="secondary" onclick="openMaps()">Open Google Maps</button></div>
+        <div id="routeStatus" class="muted">Add at least two places.</div><div id="routeMap"></div>
+      </div>
+      <h2>Distance & actual daily expenses</h2>
+      <div class="grid">
+        <div class="field"><label>Planned distance from headquarters (km)</label><input type="number" min="0" step="0.1" id="plannedKm" placeholder="From route calculation"></div>
+        <div class="field"><label>Actual distance driven from home (km)</label><input type="number" min="0" step="0.1" id="actualKm" placeholder="Enter odometer / actual km"></div>
+        <div class="field"><label>Actual food expense (₹)</label><input type="number" min="0" step="0.01" id="foodCost" value="0"></div>
+        <div class="field"><label>Actual parking / toll (₹)</label><input type="number" min="0" step="0.01" id="tollCost" value="0"></div>
+        <div class="field"><label>Other actual expense (₹)</label><input type="number" min="0" step="0.01" id="otherCost" value="0"></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Petrol allowance (planned km × ₹/km)</small><strong id="petrolAllowanceTotal">₹0</strong></div>
+        <div class="metric"><small>Daily DA allowance</small><strong id="dailyDA">₹0</strong></div>
+        <div class="metric"><small>Total daily allowance</small><strong id="totalAllowance">₹0</strong></div>
+        <div class="metric"><small>Actual petrol expense</small><strong id="actualFuelCost">₹0</strong></div>
+        <div class="metric"><small>Actual total expenses</small><strong id="actualCost">₹0</strong></div>
+        <div class="metric"><small>Daily profit / loss balance</small><strong id="dayResult">₹0</strong></div>
+      </div>
+      <div class="muted" id="costNote">Petrol allowance = planned km from headquarters × company ₹/km rate. Actual petrol expense = actual km from home ÷ vehicle mileage × petrol price per litre. Daily balance = petrol allowance + DA − actual petrol, food, parking/toll and other expenses.</div>
+      <div class="field"><label>Notes (optional)</label><input id="workNotes" placeholder="Extra visit, route change, etc."></div>
+      <div class="actions"><button class="primary" onclick="saveWork()">Save Daily Work</button><button class="secondary" onclick="clearWork()">Clear form</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>Today's Visit Plan & WhatsApp Message</h2>
+      <p class="muted">Survey list-ൽ save ചെയ്ത ഡോക്ടർമാരെയും ക്ലിനിക്കുകളെയും ഇവിടെ ചേർക്കാം. സന്ദർശനക്രമം അനുസരിച്ച് ലിസ്റ്റ് തയ്യാറാക്കി WhatsApp-ൽ കോപ്പി ചെയ്യാം.</p>
+      <div class="grid">
+        <div class="field"><label>Plan date</label><input type="date" id="visitPlanDate"></div>
+        <div class="field"><label>Company group-ൽ അയക്കേണ്ട സമയം (optional)</label><input type="time" id="planSendTime" value="09:00"></div>
+      </div>
+      <div class="field"><label>Today's route / visit list</label><div id="todayVisitList"></div></div>
+      <div class="actions">
+        <button class="secondary" onclick="copyWhatsAppPlan()">Copy WhatsApp Plan</button>
+        <button class="danger" onclick="clearTodayVisits()">Clear Today's List</button>
+      </div>
+      <div class="muted" id="whatsappStatus"></div>
+    </div>
+    <div class="panel"><h2>Saved Daily Work Records</h2><div id="workHistory"></div></div>
+  </section>
 
 
-    <!-- =========================================================
-         HEADER
-    ========================================================== -->
 
-    <header>
-
-        <div class="container nav">
-
-            <a href="#home" class="logo">
-                Aswin R<span>.</span>
-            </a>
-
-            <nav class="navbar" id="navbar">
-
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#skills">Skills</a>
-                <a href="#works">Works</a>
-                <a href="#contact" class="nav-cta">Let's Talk</a>
-
-            </nav>
-
-            <div class="menu-toggle" id="menuToggle">
-                ☰
-            </div>
-
+  <section id="survey" class="hidden">
+    <div class="panel">
+      <h2>Add Doctor / Clinic / Hospital</h2>
+      <p class="muted">നിങ്ങൾ സന്ദർശിക്കുന്ന ഏരിയയിലെ ഡോക്ടർ, ക്ലിനിക്, ഹോസ്പിറ്റൽ വിവരങ്ങൾ മാനുവലായി സേവ് ചെയ്യാം. എല്ലാ ഫീൽഡുകളും നിർബന്ധമല്ല.</p>
+      <div class="grid">
+        <div class="field"><label>Area / Location name *</label><input id="surveyArea" placeholder="e.g. Kalpetta"></div>
+        <div class="field"><label>Doctor name</label><input id="surveyDoctor" placeholder="Doctor name"></div>
+        <div class="field"><label>Specialty</label><input id="surveySpecialty" list="specialtyOptions" placeholder="General / Ortho / Physician / Surgeon..."><datalist id="specialtyOptions"><option>General Physician</option><option>Orthopaedics</option><option>Paediatrics</option><option>Gynaecology</option><option>General Surgeon</option><option>Dermatology</option><option>ENT</option><option>Cardiology</option><option>Ophthalmology</option><option>Dental</option><option>Other</option></datalist></div>
+        <div class="field"><label>Hospital / Clinic name</label><input id="surveyFacility" placeholder="Hospital or clinic name"></div>
+        <div class="field"><label>Full address / landmark</label><input id="surveyAddress" placeholder="Building, road, area"></div>
+        <div class="field"><label>Booking / Reception phone</label><input id="surveyPhone" type="tel" placeholder="Phone number"></div>
+        <div class="field" style="grid-column:1/-1"><label>Consultation days (select any)</label>
+          <div class="actions" style="gap:12px;flex-wrap:wrap">
+            <label><input type="checkbox" class="survey-day" value="Monday"> Monday</label>
+            <label><input type="checkbox" class="survey-day" value="Tuesday"> Tuesday</label>
+            <label><input type="checkbox" class="survey-day" value="Wednesday"> Wednesday</label>
+            <label><input type="checkbox" class="survey-day" value="Thursday"> Thursday</label>
+            <label><input type="checkbox" class="survey-day" value="Friday"> Friday</label>
+            <label><input type="checkbox" class="survey-day" value="Saturday"> Saturday</label>
+            <label><input type="checkbox" class="survey-day" value="Sunday"> Sunday</label>
+          </div>
         </div>
-
-    </header>
-
-
-
-    <!-- =========================================================
-         HERO
-    ========================================================== -->
-
-    <section class="hero" id="home">
-
-        <div class="container hero-grid">
-
-            <div class="hero-content fade-up">
-
-                <div class="availability">
-                    <span></span>
-                    Available for Digital Marketing Projects
-                </div>
-
-                <h1>
-                    I help brands
-                    <span>grow digitally.</span>
-                </h1>
-
-                <p class="hero-text">
-                    I'm Aswin R, a Digital Marketer focused on helping
-                    businesses build a stronger online presence through
-                    SEO, social media, content and performance marketing.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#works" class="btn btn-primary">
-                        Explore My Work →
-                    </a>
-
-                    <a href="#contact" class="btn btn-outline">
-                        Let's Work Together
-                    </a>
-
-                </div>
-
-                <div class="hero-trust">
-
-                    <div class="trust-avatars">
-
-                        <div class="trust-avatar">SEO</div>
-                        <div class="trust-avatar">SM</div>
-                        <div class="trust-avatar">AD</div>
-
-                    </div>
-
-                    <p>
-                        Strategy • Creativity • Growth
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROFILE IMAGE -->
-
-            <div class="hero-visual">
-
-                <div class="floating-card one">
-
-                    <div class="growth-icon">
-                        ↗
-                    </div>
-
-                    <small>Digital Growth</small>
-                    <strong>+ Growth</strong>
-
-                </div>
-
-
-                <div class="profile-frame">
-
-                    <!--
-                        ADD YOUR IMAGE HERE
-
-                        Put your photo inside:
-
-                        /photos/profile.jpg
-                    -->
-
-                    <img
-                        src="./photos/Aswin2.jpg"
-                        alt="Aswin R - Digital Marketer"
-                        class="profile-image"
-                    >
-
-                </div>
-
-
-                <div class="floating-card two">
-
-                    <small>Focus</small>
-                    <strong>Digital Marketing</strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         STATS
-    ========================================================== -->
-
-    <section class="stats">
-
-        <div class="container">
-
-            <div class="stats-grid">
-
-                <div class="stat">
-                    <strong>05+</strong>
-                    <span>Digital Marketing Skills</span>
-                </div>
-
-                <div class="stat">
-                    <strong>10+</strong>
-                    <span>Tools & Platforms</span>
-                </div>
-
-                <div class="stat">
-                    <strong>100%</strong>
-                    <span>Growth Focused</span>
-                </div>
-
-                <div class="stat">
-                    <strong>24/7</strong>
-                    <span>Learning & Improving</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         SERVICES
-    ========================================================== -->
-
-    <section class="services" id="services">
-
-        <div class="container">
-
-            <div class="services-header">
-
-                <div>
-
-                    <div class="section-label">
-                        What I Do
-                    </div>
-
-                    <h2 class="section-title">
-                        Digital marketing that
-                        <span>moves brands forward.</span>
-                    </h2>
-
-                </div>
-
-                <p class="section-description">
-                    I focus on practical digital strategies that help
-                    businesses improve visibility, engagement and online growth.
-                </p>
-
-            </div>
-
-
-            <div class="services-grid">
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        01
-                    </div>
-
-                    <div class="service-icon">
-                        🔍
-                    </div>
-
-                    <h3>
-                        SEO
-                    </h3>
-
-                    <p>
-                        Improving search visibility through keyword research,
-                        on-page optimization, technical basics and content strategy.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        02
-                    </div>
-
-                    <div class="service-icon">
-                        📱
-                    </div>
-
-                    <h3>
-                        Social Media Marketing
-                    </h3>
-
-                    <p>
-                        Building engaging social media strategies,
-                        content calendars and campaigns that connect brands
-                        with their audience.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        03
-                    </div>
-
-                    <div class="service-icon">
-                        🎯
-                    </div>
-
-                    <h3>
-                        Performance Marketing
-                    </h3>
-
-                    <p>
-                        Creating campaign strategies focused on reach,
-                        leads, conversions and measurable business outcomes.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        04
-                    </div>
-
-                    <div class="service-icon">
-                        ✍️
-                    </div>
-
-                    <h3>
-                        Content Strategy
-                    </h3>
-
-                    <p>
-                        Planning useful, engaging and brand-focused content
-                        for websites, social platforms and marketing campaigns.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        05
-                    </div>
-
-                    <div class="service-icon">
-                        📊
-                    </div>
-
-                    <h3>
-                        Analytics & Reporting
-                    </h3>
-
-                    <p>
-                        Tracking campaign performance and using insights
-                        to understand what works and where to improve.
-                    </p>
-
-                </div>
-
-
-                <div class="service-card">
-
-                    <div class="service-number">
-                        06
-                    </div>
-
-                    <div class="service-icon">
-                        🎨
-                    </div>
-
-                    <h3>
-                        Creative & Branding
-                    </h3>
-
-                    <p>
-                        Creating visually consistent marketing creatives
-                        and brand communication using modern design tools.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         ABOUT
-    ========================================================== -->
-
-    <section class="about" id="about">
-
-        <div class="container about-grid">
-
-
-            <div class="about-image">
-
-                <div class="about-image-box">
-
-                    <img
-                        src="./photos/Aswin1.jpg"
-                        alt="Aswin R"
-                    >
-
-                </div>
-
-                <div class="about-image-note">
-
-                    <strong>Digital</strong>
-
-                    <span>
-                        Strategy • Content • Growth
-                    </span>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="about-content">
-
-                <div class="section-label">
-                    About Me
-                </div>
-
-                <h2 class="section-title">
-                    Turning ideas into
-                    <span>digital growth.</span>
-                </h2>
-
-                <p class="about-text">
-
-                    I'm Aswin R, a passionate Digital Marketer who enjoys
-                    understanding brands, audiences and the digital space.
-
-                    My focus is on creating marketing strategies that are
-                    creative, practical and result-oriented.
-
-                </p>
-
-                <p class="about-text">
-
-                    From social media and content to SEO and digital campaigns,
-                    I'm continuously learning new strategies and tools to help
-                    brands build a stronger online presence.
-
-                </p>
-
-
-                <div class="about-list">
-
-                    <div>
-                        SEO Strategy
-                    </div>
-
-                    <div>
-                        Social Media
-                    </div>
-
-                    <div>
-                        Content Marketing
-                    </div>
-
-                    <div>
-                        Digital Advertising
-                    </div>
-
-                    <div>
-                        Analytics
-                    </div>
-
-                    <div>
-                        Brand Growth
-                    </div>
-
-                </div>
-
-
-                <a href="#contact" class="btn btn-primary">
-                    Work With Me →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         SKILLS
-    ========================================================== -->
-
-    <section class="skills" id="skills">
-
-        <div class="container skills-layout">
-
-
-            <div class="skills-intro">
-
-                <div class="section-label">
-                    My Expertise
-                </div>
-
-                <h2 class="section-title">
-                    Skills built around
-                    <span>digital growth.</span>
-                </h2>
-
-                <p>
-                    My current focus is digital marketing. These are the
-                    areas I'm developing and applying to real-world projects.
-                </p>
-
-                <a href="#contact" class="btn btn-primary">
-                    Let's Connect →
-                </a>
-
-            </div>
-
-
-
-            <div class="skill-list">
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Social Media Marketing
-                        </span>
-
-                        <span class="skill-percent">
-                            90%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:90%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            SEO
-                        </span>
-
-                        <span class="skill-percent">
-                            85%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:85%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Content Strategy
-                        </span>
-
-                        <span class="skill-percent">
-                            88%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:88%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Canva
-                        </span>
-
-                        <span class="skill-percent">
-                            92%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:92%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Digital Advertising
-                        </span>
-
-                        <span class="skill-percent">
-                            80%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:80%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Analytics & Reporting
-                        </span>
-
-                        <span class="skill-percent">
-                            78%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:78%"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="skill">
-
-                    <div class="skill-top">
-                        <span class="skill-name">
-                            Brand Strategy
-                        </span>
-
-                        <span class="skill-percent">
-                            80%
-                        </span>
-                    </div>
-
-                    <div class="progress">
-                        <span style="width:80%"></span>
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         PROCESS
-    ========================================================== -->
-
-    <section class="process">
-
-        <div class="container">
-
-            <div class="process-header">
-
-                <div class="section-label">
-                    My Process
-                </div>
-
-                <h2 class="section-title">
-                    Simple strategy.
-                    <span>Better execution.</span>
-                </h2>
-
-                <p class="section-description">
-                    Every project starts with understanding the business
-                    and ends with measuring what actually works.
-                </p>
-
-            </div>
-
-
-            <div class="process-grid">
-
-
-                <div class="process-card">
-
-                    <div class="process-number">
-                        01
-                    </div>
-
-                    <h3>
-                        Research
-                    </h3>
-
-                    <p>
-                        Understand the brand, audience, competitors
-                        and current digital presence.
-                    </p>
-
-                </div>
-
-
-                <div class="process-card">
-
-                    <div class="process-number">
-                        02
-                    </div>
-
-                    <h3>
-                        Strategy
-                    </h3>
-
-                    <p>
-                        Build a focused digital marketing plan based
-                        on the business goals.
-                    </p>
-
-                </div>
-
-
-                <div class="process-card">
-
-                    <div class="process-number">
-                        03
-                    </div>
-
-                    <h3>
-                        Execute
-                    </h3>
-
-                    <p>
-                        Create content, campaigns and optimization
-                        strategies across relevant channels.
-                    </p>
-
-                </div>
-
-
-                <div class="process-card">
-
-                    <div class="process-number">
-                        04
-                    </div>
-
-                    <h3>
-                        Optimize
-                    </h3>
-
-                    <p>
-                        Analyse performance, learn from the data
-                        and continuously improve.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         WORKS
-    ========================================================== -->
-
-    <section class="works" id="works">
-
-        <div class="container">
-
-            <div class="works-header">
-
-                <div>
-
-                    <div class="section-label">
-                        Selected Work
-                    </div>
-
-                    <h2 class="section-title">
-                        Projects &amp;
-                        <span>case studies.</span>
-                    </h2>
-
-                </div>
-
-                <p class="section-description">
-                    A selection of projects where digital presence,
-                    branding and marketing strategy come together.
-                </p>
-
-            </div>
-
-
-
-            <div class="works-grid">
-
-
-                <!-- =================================================
-                     COMBAT FIGHT CLUB
-                ================================================== -->
-
-                <div class="work-card">
-
-                    <img
-                        src="https://cdn.shopify.com/s/files/1/0901/6023/4840/files/Image4_4dfa2095-2195-4a30-acaf-2bff5aece651.webp?v=1755609007"
-                        alt="Combat Fight Club - MMA Training"
-                        class="work-image"
-                    >
-
-                    <div class="work-overlay">
-
-                        <div class="work-tag">
-                            DIGITAL MARKETING
-                        </div>
-
-                        <h3>
-                            Combat Fight Club
-                        </h3>
-
-                        <p>
-                            Digital presence and online marketing
-                            project for a combat sports brand.
-                        </p>
-
-                        <a
-                            href="https://cfckerala.in"
-                            target="_blank"
-                            class="work-link"
-                        >
-                            View Project →
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- =================================================
-                     SECOND PROJECT
-                ================================================== -->
-
-                <div class="work-card">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80"
-                        alt="Marketing Campaign"
-                        class="work-image"
-                    >
-
-                    <div class="work-overlay">
-
-                        <div class="work-tag">
-                            CASE STUDY
-                        </div>
-
-                        <h3>
-                            Your Next Project
-                        </h3>
-
-                        <p>
-                            A new digital marketing case study
-                            will be added here soon.
-                        </p>
-
-                        <a
-                            href="#contact"
-                            class="work-link"
-                        >
-                            Start a Project →
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         CTA
-    ========================================================== -->
-
-    <section class="cta">
-
-        <div class="container">
-
-            <div class="cta-box">
-
-                <div>
-
-                    <h2>
-                        Have a brand that needs
-                        more digital attention?
-                    </h2>
-
-                    <p>
-                        Let's create a digital strategy that gets
-                        your brand noticed and remembered.
-                    </p>
-
-                </div>
-
-                <a href="#contact" class="btn">
-                    Let's Talk →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         CONTACT
-    ========================================================== -->
-
-    <section class="contact" id="contact">
-
-        <div class="container">
-
-            <div class="contact-header">
-
-                <div class="section-label">
-                    Get In Touch
-                </div>
-
-                <h2 class="section-title">
-                    Let's build something
-                    <span>worth growing.</span>
-                </h2>
-
-                <p class="section-description">
-                    Have a project, business idea or marketing opportunity?
-                    Feel free to reach out.
-                </p>
-
-            </div>
-
-
-
-            <div class="contact-grid">
-
-
-                <!-- INSTAGRAM -->
-
-                <a
-                    href="https://www.instagram.com/aswin10___"
-                    target="_blank"
-                    class="contact-card"
-                >
-
-                    <div class="contact-icon">
-                        ◎
-                    </div>
-
-                    <h3>
-                        Instagram
-                    </h3>
-
-                    <p>
-                        @aswin10___
-                    </p>
-
-                </a>
-
-
-
-                <!-- LINKEDIN -->
-
-                <a
-                    href="#"
-                    class="contact-card"
-                >
-
-                    <div class="contact-icon">
-                        in
-                    </div>
-
-                    <h3>
-                        LinkedIn
-                    </h3>
-
-                    <p>
-                        Connect with me
-                    </p>
-
-                </a>
-
-
-
-                <!-- WHATSAPP -->
-
-                <a
-                    href="https://wa.me/917592857182"
-                    target="_blank"
-                    class="contact-card"
-                >
-
-                    <div class="contact-icon">
-                        ☎
-                    </div>
-
-                    <h3>
-                        WhatsApp
-                    </h3>
-
-                    <p>
-                        Let's chat
-                    </p>
-
-                </a>
-
-
-
-                <!-- EMAIL -->
-
-                <a
-                    href="mailto:aswinpes115@gmail.com"
-                    class="contact-card"
-                >
-
-                    <div class="contact-icon">
-                        @
-                    </div>
-
-                    <h3>
-                        Email
-                    </h3>
-
-                    <p>
-                        aswinpes115@gmail.com
-                    </p>
-
-                </a>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         FOOTER
-    ========================================================== -->
-
-    <footer>
-
-        <div class="container footer-inner">
-
-            <div class="footer-logo">
-                Aswin R<span>.</span>
-            </div>
-
-            <p>
-                © 2026 Aswin R. All rights reserved.
-            </p>
-
-            <p>
-                Digital Marketing • Growth • Strategy
-            </p>
-
-        </div>
-
-    </footer>
-
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================== -->
-
-    <script>
-
-        const menuToggle = document.getElementById("menuToggle");
-        const navbar = document.getElementById("navbar");
-
-        menuToggle.addEventListener("click", () => {
-
-            navbar.classList.toggle("active");
-
-        });
-
-
-        /* Close mobile menu after clicking a link */
-
-        document.querySelectorAll(".navbar a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navbar.classList.remove("active");
-
-            });
-
-        });
-
-
-        /* Simple reveal animation */
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("fade-up");
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-
-        document
-            .querySelectorAll(
-                ".service-card, .skill, .process-card, .work-card, .contact-card"
-            )
-            .forEach(el => {
-
-                observer.observe(el);
-
-            });
-
-    </script>
-
+        <div class="field"><label>Consultation from</label><input id="surveyStart" type="time"></div>
+        <div class="field"><label>Consultation until</label><input id="surveyEnd" type="time"></div>
+        <div class="field"><label>Break starts (optional)</label><input id="surveyBreakStart" type="time"></div>
+        <div class="field"><label>Break ends (optional)</label><input id="surveyBreakEnd" type="time"></div>
+        <div class="field"><label>Specific visiting time from (optional)</label><input id="surveySpecificStart" type="time"></div>
+        <div class="field"><label>Specific visiting time until (optional)</label><input id="surveySpecificEnd" type="time"></div>
+        <div class="field"><label>Map latitude (optional)</label><input id="surveyLat" type="number" step="any" placeholder="Latitude"></div>
+        <div class="field"><label>Map longitude (optional)</label><input id="surveyLon" type="number" step="any" placeholder="Longitude"></div>
+      </div>
+      <div class="field"><label>Notes (optional)</label><input id="surveyNotes" placeholder="Appointment details, room number, etc."></div>
+      <div class="actions">
+        <button class="secondary" onclick="captureSurveyCurrentLocation()">Use my current phone location</button>
+        <button class="secondary" onclick="pinSurveyLocation()">Find / Pin from address</button>
+        <button class="primary" onclick="saveSurveyEntry()">Save Doctor / Location</button>
+        <button class="secondary" onclick="clearSurveyForm()">Clear</button>
+      </div>
+      <div class="muted" id="surveyStatus"></div>
+      <div class="notice">ഡോക്ടർ/ക്ലിനിക്കിന്റെ സ്ഥലത്ത് നിൽക്കുമ്പോൾ “Use my current phone location” അമർത്തുക. ഫോൺ location permission ചോദിക്കും; അനുവദിച്ചാൽ latitude/longitude സ്വയം സേവ് ചെയ്യാനുള്ള ഫീൽഡിൽ വരും. പിന്നീട് Google Maps-ൽ pin കാണാനും നിങ്ങളുടെ ഇപ്പോഴത്തെ സ്ഥാനത്തുനിന്ന് directions തുറക്കാനും കഴിയും. Location access പ്രവർത്തിക്കാൻ ഫോണിൽ Location ON ആക്കുകയും browser permission അനുവദിക്കുകയും വേണം.</div>
+    </div>
+    <div class="panel">
+      <h2>Find Available Doctors by Area & Time</h2>
+      <div class="grid">
+        <div class="field"><label>Area / Location</label><input id="surveySearchArea" placeholder="Enter area name"></div>
+        <div class="field"><label>Check date</label><input id="surveyCheckDate" type="date"></div>
+        <div class="field"><label>Check consultation availability at</label><input id="surveyCheckTime" type="time" value="17:00"></div>
+      </div>
+      <div class="actions"><button class="primary" onclick="searchAvailableDoctors()">Show Available Doctors</button><button class="secondary" onclick="showAllSurveyEntries()">Show All Saved</button></div>
+      <div id="surveyResults"></div>
+    </div>
+    <div class="panel"><h2>Saved Doctor / Clinic Directory</h2><div id="surveyDirectory"></div></div>
+  </section>
+  <section id="download" class="hidden">
+    <div class="panel">
+      <h2>Download Your Data</h2>
+      <p class="muted">Download the selected month's report as PDF, or export all saved data as a backup file.</p>
+      <div class="actions"><button class="primary" onclick="downloadPDF()">Download Monthly PDF</button><button class="secondary" onclick="exportBackup()">Export Full Backup (JSON)</button></div>
+      <div class="notice">Keep a backup file safely. Browser data can be lost if site storage is cleared, browser data is removed, or the browser is uninstalled. Data does not automatically sync to another phone.</div>
+    </div>
+    <div id="printReport" class="panel hidden"></div>
+  </section>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=JSON.parse(localStorage.getItem('mbp_data')||'null')||{transactions:[],goals:[],budgets:[],dailyPlans:[]};
+data.transactions=data.transactions||[];data.dailyPlans=data.dailyPlans||[];data.surveyEntries=data.surveyEntries||[];data.dailyVisitPlans=data.dailyVisitPlans||[];
+$('month').value=today().slice(0,7);
+['incomeDate','expenseDate','workDate'].forEach(id=>$(id).value=today());
+function persist(){localStorage.setItem('mbp_data',JSON.stringify(data));render();if($('surveyDirectory'))renderSurveyDirectory();if($('todayVisitList'))renderTodayVisits()}
+function monthRows(){return data.transactions.filter(t=>(t.date||'').startsWith($('month').value))}
+function sum(rows,type){return rows.filter(t=>t.type===type).reduce((a,t)=>a+Number(t.amount||0),0)}
+function addIncome(){let amount=Number($('incomeAmount').value),category=$('incomeCategory').value.trim();if(amount<=0||!category){alert('Enter income type and a valid amount.');return}data.transactions.push({id:Date.now()+Math.random(),type:'income',group:'income',category,desc:$('incomeDesc').value.trim()||category,amount,date:$('incomeDate').value||today()});$('incomeAmount').value='';$('incomeDesc').value='';persist()}
+function addExpense(){let amount=Number($('expenseAmount').value),category=$('expenseCategory').value.trim();if(amount<=0||!category){alert('Enter category and a valid amount.');return}data.transactions.push({id:Date.now()+Math.random(),type:'expense',group:'expense',category,desc:$('expenseDesc').value.trim()||category,amount,date:$('expenseDate').value||today()});$('expenseAmount').value='';$('expenseDesc').value='';persist()}
+function listRows(rows){if(!rows.length)return '<div class="empty">No records for this month.</div>';return rows.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(t=>`<div class="row"><div><b>${esc(t.category||t.desc||'Entry')}</b><div class="muted">${esc(t.date)} · ${esc(t.desc||'')}</div></div><b class="${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${money(t.amount)}</b></div>`).join('')}
+function render(){let rows=monthRows(),inc=sum(rows,'income'),exp=sum(rows,'expense'),bal=inc-exp;
+$('sumIncome').textContent=money(inc);$('sumExpense').textContent=money(exp);$('sumBalance').textContent=money(bal);$('sumBalance').className=bal<0?'negative':'positive';
+$('summary').innerHTML=`<div class="row"><span>Income</span><b class="positive">${money(inc)}</b></div><div class="row"><span>Expenses</span><b class="negative">${money(exp)}</b></div><div class="row"><span>Remaining balance</span><b>${money(bal)}</b></div>`;
+$('recent').innerHTML=listRows(rows.slice(-8).reverse());$('incomeList').innerHTML=listRows(rows.filter(t=>t.type==='income'));$('expenseList').innerHTML=listRows(rows.filter(t=>t.type==='expense'));
+let plans=data.dailyPlans.filter(p=>(p.date||'').startsWith($('month').value));$('dailySummary').innerHTML=plans.length?plans.map(p=>`<div class="row"><div><b>${esc(p.date)}</b><div class="muted">${esc(p.route||'')}</div><div class="muted">Plan ${Number(p.km||0).toFixed(1)} km · Actual ${p.actualKm==null?'—':Number(p.actualKm).toFixed(1)+' km'}</div></div><b>${money(p.total||p.actualTotal||0)}</b></div>`).join(''):'<div class="empty">No daily work records for this month.</div>';
+renderHistory()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='daily'){renderTodayVisits();if(routeMap)setTimeout(()=>routeMap.invalidateSize(),100)}if(b.dataset.tab==='survey'){renderSurveyDirectory();showAllSurveyEntries()}});
+$('month').onchange=render;
+function addStop(value=''){let n=$('stops').children.length+1,d=document.createElement('div');d.className='route-stop';d.innerHTML=`<span class="stop-no">${n}</span><input class="stop-input" placeholder="${n===1?'Headquarters / starting point':'Visit location '+n}" value="${esc(value)}"><button class="danger" type="button">×</button>`;d.querySelector('button').onclick=()=>{d.remove();renumber()};$('stops').appendChild(d)}
+function renumber(){[...$('stops').children].forEach((d,i)=>d.querySelector('span').textContent=i+1)}
+function stopNames(){return [...document.querySelectorAll('.stop-input')].map(x=>x.value.trim()).filter(Boolean)}
+let routeMap=null,routeLayer=null,plannedRouteKm=0;
+function initMap(){if(!window.L||routeMap)return;routeMap=L.map('routeMap').setView([10.0,76.3],8);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(routeMap);routeLayer=L.layerGroup().addTo(routeMap)}
+async function geocode(q){let r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));let a=await r.json();if(!a.length)throw Error('Location not found: '+q);return {lat:+a[0].lat,lon:+a[0].lon,name:q}}
+async function calculateRoute(){let names=stopNames();if(names.length<2){$('routeStatus').textContent='Add at least two locations.';return} $('routeStatus').textContent='Calculating road route…';try{let pts=[];for(let n of names)pts.push(await geocode(n));let coords=pts.map(p=>p.lon+','+p.lat).join(';');let r=await fetch('https://router.project-osrm.org/route/v1/driving/'+coords+'?overview=full&geometries=geojson');let o=await r.json();if(o.code!=='Ok')throw Error('Route could not be calculated');plannedRouteKm=o.routes[0].distance/1000;$('plannedKm').value=plannedRouteKm.toFixed(1);initMap();routeLayer.clearLayers();let line=o.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);L.polyline(line,{color:'#d71920',weight:5}).addTo(routeLayer);pts.forEach((p,i)=>L.marker([p.lat,p.lon]).bindPopup((i+1)+'. '+esc(p.name)).addTo(routeLayer));routeMap.fitBounds(L.latLngBounds(line),{padding:[20,20]});$('routeStatus').textContent='Planned road distance: '+plannedRouteKm.toFixed(1)+' km';updateCosts()}catch(e){$('routeStatus').textContent=e.message+' · Check internet and place spelling.'}}
+function openMaps(){let n=stopNames();if(n.length<2){alert('Add at least two locations.');return}let u='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(n[0])+'&destination='+encodeURIComponent(n[n.length-1])+'&waypoints='+encodeURIComponent(n.slice(1,-1).join('|'))+'&travelmode=driving';window.open(u,'_blank','noopener')}
+function costs(){
+ let mileage=Number($('mileage').value)||0,price=Number($('fuelPrice').value)||0;
+ let planKm=Number($('plannedKm').value)||0,actualKm=Number($('actualKm').value)||0;
+ let perKm=Number($('perKmAllowance').value)||0,da=Number($('daAmount').value)||0;
+ // Company reimburses the planned route distance from headquarters.
+ let petrolAllowance=planKm*perKm,totalAllowance=petrolAllowance+da;
+ // Actual personal/home-to-work distance is used only to estimate actual petrol spent.
+ let actualFuel=mileage>0?(actualKm/mileage)*price:0;
+ let actual=actualFuel+(Number($('foodCost').value)||0)+(Number($('tollCost').value)||0)+(Number($('otherCost').value)||0);
+ return {plannedKmAllowance:petrolAllowance,petrolAllowance,totalAllowance,actualFuel,actual,da,result:totalAllowance-actual};
+}
+function updateCosts(){let c=costs();
+ $('petrolAllowanceTotal').textContent=money(c.petrolAllowance);
+ $('dailyDA').textContent=money(c.da);
+ $('actualFuelCost').textContent=money(c.actualFuel);$('actualCost').textContent=money(c.actual);
+ $('totalAllowance').textContent=money(c.totalAllowance);$('dayResult').textContent=money(c.result);
+ $('dayResult').className=c.result<0?'negative':'positive';
+}
+['mileage','fuelPrice','plannedKm','actualKm','perKmAllowance','daAmount','foodCost','tollCost','otherCost'].forEach(id=>$(id).addEventListener('input',updateCosts));
+function saveWork(){
+ let date=$('workDate').value,names=stopNames(),km=Number($('plannedKm').value),actualKm=Number($('actualKm').value);
+ let mileage=Number($('mileage').value),price=Number($('fuelPrice').value),perKm=Number($('perKmAllowance').value)||0,da=Number($('daAmount').value)||0;
+ if(!date||names.length<2||km<=0||actualKm<=0||mileage<=0||price<=0){alert('Enter date, at least two route stops, planned km, actual km, mileage and actual petrol price per litre.');return}
+ let c=costs(),id=Date.now()+Math.random(),route=names.join(' → '),linked=[];
+ const add=(amount,category,label)=>{if(amount>0){let tx={id:Date.now()+Math.random(),type:'expense',group:'Daily Work',desc:'Daily Work - '+label,category,amount,date,dailyPlanId:id};data.transactions.push(tx);linked.push(tx.id)}};
+ add(c.actualFuel,'Petrol / Fuel','Actual Petrol');add(Number($('foodCost').value)||0,'Food & Dining','Food');
+ add(Number($('tollCost').value)||0,'Parking / Toll','Parking / Toll');add(Number($('otherCost').value)||0,'Other','Other');
+ data.dailyPlans.push({id,date,route,stops:names,km,actualKm,mileage,price,perKmAllowance:perKm,petrolAllowance:c.petrolAllowance,daAmount:da,totalAllowance:c.totalAllowance,
+ food:Number($('foodCost').value)||0,toll:Number($('tollCost').value)||0,other:Number($('otherCost').value)||0,
+ fuel:c.actualFuel,total:c.actual,totalAllowance:c.totalAllowance,dayResult:c.result,plannedTotal:c.planned,
+ linkedExpenseIds:linked,notes:$('workNotes').value.trim()});
+ persist();alert('Daily work saved. Actual petrol, food, parking/toll and other expenses have been added to the main Expense list.');
+}
+function renderHistory(){let plans=data.dailyPlans.filter(p=>(p.date||'').startsWith($('month').value)).sort((a,b)=>b.date.localeCompare(a.date));$('workHistory').innerHTML=plans.length?plans.map(p=>`<div class="row"><div style="flex:1"><b>${esc(p.date)}</b><div class="muted">${esc(p.route||'')}</div><div class="muted">Planned ${Number(p.km||0).toFixed(1)} km · Actual ${Number(p.actualKm||0).toFixed(1)} km</div><div class="muted">Planned km allowance ${money(p.petrolAllowance)} · Daily DA ${money(p.daAmount ?? p.workIncome ?? 0)} · Total allowance ${money(p.totalAllowance ?? ((p.petrolAllowance||0)+(p.daAmount||0)))}</div><div class="muted">Actual petrol ${money(p.fuel)} · Other expenses ${money((p.food||0)+(p.toll||0)+(p.other||0))} · Total ${money(p.total)}</div><b class="${Number(p.dayResult)<0?'negative':'positive'}">Daily balance: ${money(p.dayResult)}</b></div><button class="danger" onclick="deleteWork('${p.id}')">Delete</button></div>`).join(''):'<div class="empty">No saved work plans this month.</div>'}
+function deleteWork(id){if(!confirm('Delete this work record and its linked expenses?'))return;let p=data.dailyPlans.find(x=>String(x.id)===String(id));if(p?.linkedExpenseIds){let ids=new Set(p.linkedExpenseIds.map(String));data.transactions=data.transactions.filter(t=>!ids.has(String(t.id)))}data.dailyPlans=data.dailyPlans.filter(x=>String(x.id)!==String(id));persist()}
+function clearWork(){['mileage','fuelPrice','perKmAllowance','daAmount','plannedKm','actualKm','workNotes'].forEach(id=>$(id).value='');['foodCost','tollCost','otherCost'].forEach(id=>$(id).value='0');$('stops').innerHTML='';addStop('');addStop('');$('routeStatus').textContent='Add at least two places.';updateCosts()}
+function reportHTML(){let rows=monthRows(),inc=sum(rows,'income'),exp=sum(rows,'expense'),plans=data.dailyPlans.filter(p=>(p.date||'').startsWith($('month').value));return `<h1>Monthly Expense Claim & Budget Report — ${esc($('month').value)}</h1><p>Generated ${new Date().toLocaleDateString('en-IN')}</p><h2>Income: ${money(inc)} · Expenses: ${money(exp)} · Balance: ${money(inc-exp)}</h2><h2>Income & Expense Details</h2><table><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th></tr>${rows.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${esc(t.desc)}</td><td>${money(t.amount)}</td></tr>`).join('')}</table><h2>Daily Visit Plans</h2>${data.dailyVisitPlans.filter(p=>(p.date||'').startsWith($('month').value)&&p.visits?.length).map(p=>`<h3>${esc(p.date)}</h3><table><tr><th>#</th><th>Doctor</th><th>Specialty</th><th>Hospital / Clinic</th><th>Area / Address</th><th>Consultation</th><th>Phone</th></tr>${p.visits.map((v,i)=>`<tr><td>${i+1}</td><td>${esc(v.doctor)}</td><td>${esc(v.specialty)}</td><td>${esc(v.facility)}</td><td>${esc(v.address||v.area)}</td><td>${esc((v.start||'')+'–'+(v.end||''))}</td><td>${esc(v.phone)}</td></tr>`).join('')}</table>`).join('')}<h2>Daily Work Plans</h2><table><tr><th>Date / Route</th><th>Planned km (HQ)</th><th>Rate / km</th><th>Planned km allowance</th><th>Daily DA</th><th>Total allowance</th><th>Actual km (home)</th><th>Actual petrol</th><th>Food</th><th>Parking / Toll</th><th>Other</th><th>Total actual expense</th><th>Profit / Loss</th></tr>${plans.map(p=>`<tr><td>${esc(p.date)}<br>${esc(p.route)}</td><td>${p.km}</td><td>${money(p.perKmAllowance||0)}</td><td>${money(p.petrolAllowance)}</td><td>${money(p.daAmount ?? p.workIncome ?? 0)}</td><td>${money(p.totalAllowance ?? ((p.petrolAllowance||0)+(p.daAmount||0)))}</td><td>${p.actualKm}</td><td>${money(p.fuel)}</td><td>${money(p.food)}</td><td>${money(p.toll)}</td><td>${money(p.other)}</td><td>${money(p.total)}</td><td>${money(p.dayResult)}</td></tr>`).join('')}</table>`}
+function downloadPDF(){let w=window.open('','_blank');if(!w){alert('Allow pop-ups to create the PDF.');return}w.document.write('<html><head><title>Budget-'+$('month').value+'</title><style>body{font:13px Arial;padding:20px;color:#222}h1{color:#d71920}table{width:100%;border-collapse:collapse;margin:12px 0 24px}td,th{border:1px solid #ddd;padding:7px;text-align:left;font-size:11px}th{background:#f5f5f5}h2{margin-top:22px}</style></head><body>'+reportHTML()+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),500)}
+function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mr-budget-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+
+
+// Doctor / clinic survey directory and date-wise WhatsApp visit planner.
+function surveyMapUrl(x){
+ if(x.lat!==''&&x.lon!==''&&Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon)))return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.lat+','+x.lon)}`;
+ let q=[x.address,x.facility,x.area].filter(Boolean).join(', ');
+ return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+function captureSurveyCurrentLocation(){
+ let status=$('surveyStatus');
+ if(!navigator.geolocation){status.textContent='This browser does not support phone location.';return}
+ status.textContent='Requesting your phone location permission…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  $('surveyLat').value=pos.coords.latitude.toFixed(7);
+  $('surveyLon').value=pos.coords.longitude.toFixed(7);
+  status.textContent='Phone location captured. Save Doctor / Location to store this Google Maps pin.';
+ },err=>{
+  let msg=err.code===1?'Location permission denied. Allow location access in browser settings.':err.code===2?'Phone location is unavailable. Turn on Location/GPS and try again.':'Location request timed out. Try again outdoors or near a window.';
+  status.textContent=msg;
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+function navigateToSurveyLocation(id){
+ let x=data.surveyEntries.find(a=>String(a.id)===String(id));if(!x)return;
+ if(!x.lat||!x.lon){window.open(surveyMapUrl(x),'_blank');return}
+ if(!navigator.geolocation){alert('This browser does not support current location.');return}
+ $('surveyStatus').textContent='Getting your current location to open directions…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  let origin=pos.coords.latitude+','+pos.coords.longitude,dest=x.lat+','+x.lon;
+  let url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(dest)+'&travelmode=driving';
+  window.open(url,'_blank');$('surveyStatus').textContent='Google Maps directions opened from your current location.';
+ },err=>{
+  let url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(x.lat+','+x.lon)+'&travelmode=driving';
+  window.open(url,'_blank');
+  $('surveyStatus').textContent='Could not read current location. Opened the saved destination in Google Maps instead.';
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+async function pinSurveyLocation(){
+ let q=[$('surveyAddress').value,$('surveyFacility').value,$('surveyArea').value].filter(Boolean).join(', ');
+ if(!q){alert('Enter an area, clinic/hospital name or address first.');return}
+ $('surveyStatus').textContent='Finding map location…';
+ try{let r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));let a=await r.json();if(!a.length)throw Error('Location not found. Try adding a clearer address or landmark.');
+ $('surveyLat').value=a[0].lat;$('surveyLon').value=a[0].lon;$('surveyStatus').textContent='Map pin found. Save the record to keep this Google Maps location.'}
+ catch(e){$('surveyStatus').textContent=e.message}
+}
+function saveSurveyEntry(){
+ let area=$('surveyArea').value.trim();
+ if(!area){alert('Area / Location name is required. Other fields are optional.');return}
+ let x={id:Date.now()+Math.random(),area,doctor:$('surveyDoctor').value.trim(),specialty:$('surveySpecialty').value.trim(),
+ facility:$('surveyFacility').value.trim(),address:$('surveyAddress').value.trim(),phone:$('surveyPhone').value.trim(),
+ start:$('surveyStart').value,end:$('surveyEnd').value,breakStart:$('surveyBreakStart').value,breakEnd:$('surveyBreakEnd').value,
+ otherHours:[$('surveySpecificStart').value,$('surveySpecificEnd').value].filter(Boolean).join(' – '),days:[...document.querySelectorAll('.survey-day:checked')].map(el=>el.value).join(', '),specificStart:$('surveySpecificStart').value,specificEnd:$('surveySpecificEnd').value,lat:$('surveyLat').value,lon:$('surveyLon').value,notes:$('surveyNotes').value.trim()};
+ data.surveyEntries.push(x);persist();clearSurveyForm();renderSurveyDirectory();showAllSurveyEntries();
+ $('surveyStatus').textContent='Doctor / clinic details saved.';
+}
+function clearSurveyForm(){document.querySelectorAll('.survey-day').forEach(el=>el.checked=false);['surveyArea','surveyDoctor','surveySpecialty','surveyFacility','surveyAddress','surveyPhone','surveyStart','surveyEnd','surveyBreakStart','surveyBreakEnd','surveySpecificStart','surveySpecificEnd','surveyLat','surveyLon','surveyNotes'].forEach(id=>$(id).value='')}
+function timeToMin(t){if(!t||!/^\\d{2}:\\d{2}$/.test(t))return null;let [h,m]=t.split(':').map(Number);return h*60+m}
+function isAvailableAt(x,t,date){
+ if(x.days&&date){
+  let day=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
+  let dayText=x.days.toLowerCase();
+  let aliases={monday:['mon','monday'],tuesday:['tue','tues','tuesday'],wednesday:['wed','wednesday'],thursday:['thu','thur','thurs','thursday'],friday:['fri','friday'],saturday:['sat','saturday'],sunday:['sun','sunday']};
+  if(!aliases[day].some(a=>dayText.includes(a)))return false;
+ }
+ let at=timeToMin(t),st=timeToMin(x.start),en=timeToMin(x.end);
+ if(at===null||st===null||en===null)return false;
+ let inside=st<=en?(at>=st&&at<=en):(at>=st||at<=en);
+ if(!inside)return false;
+ let bs=timeToMin(x.breakStart),be=timeToMin(x.breakEnd);
+ if(bs!==null&&be!==null){let onBreak=bs<=be?(at>=bs&&at<be):(at>=bs||at<be);if(onBreak)return false}
+ return true;
+}
+function surveyCard(x,showAdd=true){
+ let who=x.doctor||'Doctor name not entered',where=x.facility||'Clinic / hospital not entered';
+ let timing=(x.start&&x.end)?`${x.start}–${x.end}`:'Consultation time not entered';
+ let map=surveyMapUrl(x);
+ return `<div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${esc(who)}</b> · ${esc(x.specialty||'Specialty not entered')}<div class="muted">${esc(where)} · ${esc(x.area)}</div><div class="muted">${esc(x.address||'Address not entered')}</div><div class="muted">Consultation: ${esc(timing)}${x.breakStart&&x.breakEnd?' · Break '+esc(x.breakStart)+'–'+esc(x.breakEnd):''}</div>${x.days?`<div class="muted">Consultation days: ${esc(x.days)}</div>`:''}${(x.specificStart||x.specificEnd)?`<div class="muted">Specific visiting time: ${esc(x.specificStart||'—')}–${esc(x.specificEnd||'—')}</div>`:x.otherHours?`<div class="muted">Other hours: ${esc(x.otherHours)}</div>`:''}${x.phone?`<div class="muted">Booking: <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>`:''}${x.notes?`<div class="muted">${esc(x.notes)}</div>`:''}<div class="actions"><a target="_blank" rel="noopener" href="${map}">Open Google Maps pin</a>${x.lat&&x.lon?`<button class="secondary" onclick="navigateToSurveyLocation('${x.id}')">Directions from my location</button>`:''}${showAdd?`<button class="primary" onclick="addSurveyToToday('${x.id}')">Add to today's plan</button>`:''}</div></div><button class="danger" onclick="deleteSurveyEntry('${x.id}')">Delete</button></div>`;
+}
+function renderSurveyDirectory(){
+ $('surveyDirectory').innerHTML=data.surveyEntries.length?data.surveyEntries.slice().sort((a,b)=>a.area.localeCompare(b.area)).map(x=>surveyCard(x,false)).join(''):'<div class="empty">No saved doctors or clinics yet.</div>';
+}
+function searchAvailableDoctors(){
+ let area=$('surveySearchArea').value.trim().toLowerCase(),t=$('surveyCheckTime').value;
+ if(!area){alert('Enter the area to search.');return}
+ let matches=data.surveyEntries.filter(x=>x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
+ let available=matches.filter(x=>isAvailableAt(x,t,$('surveyCheckDate').value));
+ $('surveyResults').innerHTML=`<p><b>${available.length}</b> available at ${esc(t)} · ${matches.length} matching records in ${esc($('surveySearchArea').value)}</p>`+
+ (available.length?`<div class="actions"><button class="primary" onclick="addAvailableToToday()">Add all available to today's plan</button></div>`+available.map(x=>surveyCard(x,true)).join(''):'<div class="empty">No doctors with entered consultation hours are available at this time. Check other saved records or adjust the time.</div>');
+}
+
+function addAvailableToToday(){
+ let area=$('surveySearchArea').value.trim().toLowerCase(),t=$('surveyCheckTime').value,date=$('surveyCheckDate').value||today();
+ if(!area){alert('Enter the area and search available doctors first.');return}
+ let matches=data.surveyEntries.filter(x=>x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
+ let available=matches.filter(x=>isAvailableAt(x,t,date));
+ if(!available.length){alert('No available doctors to add.');return}
+ $('visitPlanDate').value=date;$('workDate').value=date;
+ let plan=getTodayVisitPlan(date),added=0;
+ available.forEach(x=>{
+  if(plan.visits.some(v=>String(v.surveyId)===String(x.id)))return;
+  plan.visits.push({surveyId:x.id,doctor:x.doctor,facility:x.facility,area:x.area,address:x.address,specialty:x.specialty,phone:x.phone,start:x.start,end:x.end,days:x.days,otherHours:x.otherHours,specificStart:x.specificStart,specificEnd:x.specificEnd,lat:x.lat,lon:x.lon});
+  let destination=x.address||[x.facility,x.area].filter(Boolean).join(', ')||x.area;
+  if(destination&&!stopNames().some(n=>n.toLowerCase()===destination.toLowerCase()))addStop(destination);
+  added++;
+ });
+ persist();renderTodayVisits();
+ document.querySelector('[data-tab="daily"]').click();
+ $('whatsappStatus').textContent=`${added} available doctor/clinic visit(s) added to the daily plan.`;
+}
+function showAllSurveyEntries(){
+ if(!$('surveyResults'))return;
+ let area=($('surveySearchArea')?.value||'').trim().toLowerCase(),matches=data.surveyEntries.filter(x=>!area||x.area.toLowerCase().includes(area)||x.address.toLowerCase().includes(area)||x.facility.toLowerCase().includes(area));
+ $('surveyResults').innerHTML=matches.length?`<p>${matches.length} saved record(s)</p>`+matches.map(x=>surveyCard(x,true)).join(''):'<div class="empty">No saved doctors / clinics matching this area.</div>';
+}
+function deleteSurveyEntry(id){if(!confirm('Delete this doctor / clinic record?'))return;data.surveyEntries=data.surveyEntries.filter(x=>String(x.id)!==String(id));persist();renderSurveyDirectory();showAllSurveyEntries()}
+function getTodayVisitPlan(date){let p=data.dailyVisitPlans.find(x=>x.date===date);if(!p){p={date,visits:[]};data.dailyVisitPlans.push(p)}return p}
+function addSurveyToToday(id){
+ let x=data.surveyEntries.find(a=>String(a.id)===String(id));if(!x)return;
+ let date=$('visitPlanDate').value||$('workDate').value||today();$('workDate').value=date;let p=getTodayVisitPlan(date);
+ if(p.visits.some(v=>String(v.surveyId)===String(id))){alert('This doctor / clinic is already in today’s visit list.');return}
+ p.visits.push({surveyId:x.id,doctor:x.doctor,facility:x.facility,area:x.area,address:x.address,specialty:x.specialty,phone:x.phone,start:x.start,end:x.end,otherHours:x.otherHours,specificStart:x.specificStart,specificEnd:x.specificEnd,lat:x.lat,lon:x.lon});
+ // Add this clinic/hospital as a route stop as well.
+ let routeInputs=[...document.querySelectorAll('.stop-input')];
+ if(routeInputs.length>=2&&['Starting point','Next location'].includes(routeInputs[0].value.trim())){$('stops').innerHTML='';}
+ let destination=x.address||[x.facility,x.area].filter(Boolean).join(', ')||x.area;
+ let already=stopNames().some(n=>n.toLowerCase()===destination.toLowerCase());
+ if(destination&&!already)addStop(destination);
+ persist();renderTodayVisits();document.querySelector('[data-tab="daily"]').click();
+}
+function renderTodayVisits(){
+ if(!$('todayVisitList'))return;
+ let date=$('visitPlanDate')?.value||$('workDate').value||today(),p=data.dailyVisitPlans.find(x=>x.date===date),visits=p?.visits||[];
+ $('todayVisitList').innerHTML=visits.length?visits.map((v,i)=>`<div class="row"><div style="flex:1"><b>${i+1}. ${esc(v.doctor||'Doctor')}</b> · ${esc(v.specialty||'')}<div class="muted">${esc(v.facility||'')} · ${esc(v.area||'')}</div><div class="muted">${esc(v.address||'')}${v.start&&v.end?' · '+esc(v.start)+'–'+esc(v.end):''}</div></div><button class="danger" onclick="removeTodayVisit('${date}','${v.surveyId}')">×</button></div>`).join(''):'<div class="empty">No visits added for this date. Add doctors from Doctor / Clinic Survey.</div>';
+}
+function removeTodayVisit(date,id){let p=data.dailyVisitPlans.find(x=>x.date===date);if(p)p.visits=p.visits.filter(v=>String(v.surveyId)!==String(id));persist();renderTodayVisits()}
+function clearTodayVisits(){let date=$('visitPlanDate').value||$('workDate').value||today();if(!confirm('Clear all visits for this date?'))return;let p=data.dailyVisitPlans.find(x=>x.date===date);if(p)p.visits=[];persist();renderTodayVisits()}
+function copyWhatsAppPlan(){
+ let date=$('visitPlanDate').value||$('workDate').value||today(),p=data.dailyVisitPlans.find(x=>x.date===date),visits=p?.visits||[];
+ if(!visits.length){alert('Add at least one doctor / clinic to today’s visit list.');return}
+ let lines=[`DAILY WORK PLAN – ${date}`,`Reporting / group update: ${$('planSendTime').value||'09:00'}`,`Route & visit schedule:`];
+ visits.forEach((v,i)=>{lines.push(`${i+1}. ${v.doctor||'Doctor'}${v.specialty?' ('+v.specialty+')':''}`);if(v.facility)lines.push(`   Hospital/Clinic: ${v.facility}`);if(v.area||v.address)lines.push(`   Location: ${[v.address,v.area].filter(Boolean).join(', ')}`);if(v.days)lines.push(`   Days: ${v.days}`);if(v.start&&v.end)lines.push(`   Consultation: ${v.start}–${v.end}`);if(v.specificStart||v.specificEnd)lines.push(`   Specific visit: ${v.specificStart||'—'}–${v.specificEnd||'—'}`);if(v.phone)lines.push(`   Booking: ${v.phone}`);lines.push(`   Map: ${surveyMapUrl(v)}`)});
+ let text=lines.join('\\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$('whatsappStatus').textContent='Copied. Open WhatsApp and paste the daily plan.').catch(()=>fallbackCopy(text))}
+ else fallbackCopy(text);
+}
+function fallbackCopy(text){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('whatsappStatus').textContent='Copied. Open WhatsApp and paste the daily plan.'}catch(e){$('whatsappStatus').textContent='Copy failed. Please select and copy the generated text.'}t.remove()}
+$('visitPlanDate').value=today();$('visitPlanDate').addEventListener('change',()=>{$('workDate').value=$('visitPlanDate').value;renderTodayVisits()});$('workDate').addEventListener('change',()=>{$('visitPlanDate').value=$('workDate').value;renderTodayVisits()});$('surveyCheckDate').value=today();
+
+// Start route inputs and retain existing records stored under mbp_data.
+addStop('');addStop('');$('surveyCheckDate').value=today();render();updateCosts();renderSurveyDirectory();renderTodayVisits();
+</script>
 </body>
 </html>
